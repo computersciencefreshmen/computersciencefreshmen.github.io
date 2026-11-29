@@ -8,12 +8,13 @@ import ru from "./blog-locales/ai-productivity-and-competitive-advantage/ru.json
 import es from "./blog-locales/ai-productivity-and-competitive-advantage/es.json";
 import uk from "./blog-locales/ai-productivity-and-competitive-advantage/uk.json";
 
-const slug = "ai-productivity-and-competitive-advantage";
-const directory = `/blog/${slug}`;
+const previousSlug = "ai-productivity-and-competitive-advantage";
+const directory = `/blog/${previousSlug}`;
 const tagNames = ["AI", "DigitalEconomy", "PoliticalEconomy", "AIGovernance"];
 
 export const aiProductivityPost: BlogPost = {
-  slug,
+  slug: "ai-advantage",
+  aliases: [previousSlug],
   author: "Henry Yang",
   publishedAt: "2026-11-29",
   originalLanguage: "en",

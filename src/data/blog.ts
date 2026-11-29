@@ -40,6 +40,7 @@ export interface BlogContent {
 
 export interface BlogPost {
   slug: string;
+  aliases?: string[];
   author: string;
   publishedAt: string;
   concertDate?: string;
@@ -129,7 +130,9 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export function getBlogPost(slug: string | undefined): BlogPost | undefined {
-  return blogPosts.find((post) => post.slug === slug);
+  if (!slug) return undefined;
+  return blogPosts.find((post) => post.slug === slug)
+    ?? blogPosts.find((post) => post.aliases?.includes(slug));
 }
 
 export function formatBlogDate(date: string, locale: Locale): string {

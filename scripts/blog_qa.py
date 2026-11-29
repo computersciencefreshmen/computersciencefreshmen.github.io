@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ('en', 'zh', 'de', 'fr', 'it', 'ru', 'es', 'uk')
-DEFAULT_SLUGS = ('ai-productivity-and-competitive-advantage', 'between-tides-and-twilight', 'death-and-the-maiden')
+DEFAULT_SLUGS = ('ai-advantage', 'between-tides-and-twilight', 'death-and-the-maiden')
 TRAVEL_PHOTOS = [
     '/blog/between-tides-and-twilight/victoria-harbour-sunset.webp',
     '/blog/between-tides-and-twilight/peel-street-evening.webp',

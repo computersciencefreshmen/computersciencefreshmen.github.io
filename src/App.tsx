@@ -19,11 +19,23 @@ interface Route { page: Page; postSlug?: string }
 function readRoute(): Route {
   const path = window.location.hash.replace(/^#\/?/, "");
   if (path === "blog" || path === "blog/") return { page: "blog" };
-  if (path.startsWith("blog/")) return { page: "blog", postSlug: path.slice(5) };
+  if (path.startsWith("blog/")) {
+    const requestedSlug = path.slice(5);
+    return { page: "blog", postSlug: getBlogPost(requestedSlug)?.slug ?? requestedSlug };
+  }
   if (["work", "research", "experience", "cv", "contact"].includes(path)) return { page: path as Page };
   if (["education", "journey"].includes(path)) return { page: "cv" };
   return { page: "home" };
 }
+
+function replaceBlogAlias({ postSlug }: Route) {
+  if (!postSlug) return;
+  const path = `blog/${postSlug}`;
+  if (window.location.hash.replace(/^#\/?/, "") !== path) {
+    window.history.replaceState(window.history.state, "", `#/${path}`);
+  }
+}
+
 const titles = {
   en: { home: "Software, Data & AI", work: "Projects", research: "Research", experience: "Experience", cv: "Curriculum Vitae", blog: "Blog", contact: "Contact" },
   zh: { home: "软件、数据与人工智能", work: "精选项目", research: "研究", experience: "工作经历", cv: "完整简历", blog: "博客", contact: "联系我" },
@@ -35,9 +47,12 @@ function App() {
   const { page, postSlug } = route;
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
+    replaceBlogAlias(readRoute());
     const navigate = () => {
       if (window.location.hash === "#main-content") return;
-      setRoute(readRoute());
+      const next = readRoute();
+      replaceBlogAlias(next);
+      setRoute(next);
       window.scrollTo({ top: 0, behavior: "instant" });
       mainRef.current?.focus({ preventScroll: true });
     };

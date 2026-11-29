@@ -7,12 +7,13 @@ import { locales } from "./i18n";
 
 const articleHash = "#/blog/death-and-the-maiden";
 const travelHash = "#/blog/between-tides-and-twilight";
-const aiHash = "#/blog/ai-productivity-and-competitive-advantage";
+const aiHash = "#/blog/ai-advantage";
+const previousAiHash = "#/blog/ai-productivity-and-competitive-advantage";
 const englishTitle = "Death & the Maiden: Beyond the Strings";
 const chineseTitle = "Death & the Maiden｜弦外之音";
 const concertPost = getBlogPost("death-and-the-maiden")!;
 const travelPost = getBlogPost("between-tides-and-twilight")!;
-const aiPost = getBlogPost("ai-productivity-and-competitive-advantage")!;
+const aiPost = getBlogPost("ai-advantage")!;
 
 function plainParagraph(paragraph: BlogParagraph): string {
   return typeof paragraph === "string" ? paragraph
@@ -265,6 +266,22 @@ describe("multilingual blog", () => {
       expect(image).toHaveAccessibleName();
       expect(image.closest("a")).toHaveAttribute("href", image.getAttribute("src"));
     }
+  });
+
+  it("replaces an old AI essay link while preserving its language and history entry", async () => {
+    const historyLength = window.history.length;
+    openBlog(`?lang=fr${previousAiHash}`);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(aiPost.content.fr.title);
+    expect(window.location.hash).toBe(aiHash);
+    expect(window.location.search).toBe("?lang=fr");
+    expect(window.history.length).toBe(historyLength);
+
+    fireEvent.click(mainLinkTo("#/blog"));
+    await screen.findByRole("heading", { name: "Blog", level: 1 });
+    window.location.hash = previousAiHash;
+    await screen.findByRole("heading", { name: aiPost.content.fr.title, level: 1 });
+    expect(window.location.hash).toBe(aiHash);
+    expect(window.location.search).toBe("?lang=fr");
   });
 
   it("preserves the concert source and event date after generalizing the gallery", () => {
