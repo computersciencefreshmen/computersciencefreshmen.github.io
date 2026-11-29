@@ -14,17 +14,21 @@ import twilightIt from "./blog-locales/between-tides-and-twilight/it.json";
 import twilightRu from "./blog-locales/between-tides-and-twilight/ru.json";
 import twilightEs from "./blog-locales/between-tides-and-twilight/es.json";
 import twilightUk from "./blog-locales/between-tides-and-twilight/uk.json";
+import { aiProductivityPost } from "./aiProductivityPost";
 
 export interface BlogImage {
   src: string;
   width: number;
   height: number;
+  afterParagraph?: number;
 }
+
+export type BlogParagraph = string | Array<string | { text: string; href?: string; strong?: boolean }>;
 
 export interface BlogContent {
   title: string;
   excerpt: string;
-  paragraphs: string[];
+  paragraphs: BlogParagraph[];
   closing: string;
   venue: string;
   category: string;
@@ -42,14 +46,18 @@ export interface BlogPost {
   cover: string;
   coverWidth: number;
   coverHeight: number;
+  coverFit?: "contain";
   gallery: BlogImage[];
   source?: { label: string; url: string };
+  originalLanguage?: "en";
+  tagLinks?: Record<string, string>;
   content: Record<Locale, BlogContent>;
 }
 
 // Every published essay must include every site locale. Type checking prevents
 // silently showing English prose when a reader explicitly chooses another language.
 export const blogPosts: BlogPost[] = [
+  aiProductivityPost,
   {
     slug: "between-tides-and-twilight",
     author: identity.name,

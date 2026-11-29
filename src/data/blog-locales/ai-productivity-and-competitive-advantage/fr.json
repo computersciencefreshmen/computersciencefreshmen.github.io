@@ -1,0 +1,76 @@
+{
+  "title": "L’IA nous rend plus productifs. Nous rend-elle vraiment plus compétitifs ?",
+  "excerpt": "Réflexions sur la productivité, la concentration de la propriété et notre capacité d’agir à mesure que l’intelligence devient abondante.",
+  "paragraphs": [
+    [
+      "Hier, en route pour Shenzhen, je suis tombé sur un essai de Feng Ji, le producteur de Black Myth: Wukong, consacré à la valeur de l’humain à l’ère post-IA. Ce matin, j’ai lu la Letter 5 de Situational Awareness ainsi que les réflexions qu’elle a inspirées à l’investisseuse ",
+      {
+        "text": "Kate Kui",
+        "href": "https://www.linkedin.com/in/katekui1229/",
+        "strong": true
+      },
+      "."
+    ],
+    [
+      "Ces trois textes, qui abordent le sujet sous l’angle de la technologie, des marchés de capitaux et de l’économie politique, m’ont amené à la même question : ",
+      {
+        "text": "que se passe-t-il quand l’intelligence devient abondante alors que sa propriété reste concentrée ?",
+        "strong": true
+      }
+    ],
+    "À mes yeux, les gains de productivité liés à l’IA ne se traduisent pas automatiquement par un avantage concurrentiel. À titre individuel, nos capacités peuvent s’accroître considérablement, tandis que notre position économique relative évolue à peine si l’offre globale d’intelligence augmente encore plus vite. Autrement dit, l’IA pourrait démocratiser l’accès à l’intelligence sans démocratiser ses retombées économiques.",
+    "Historiquement, les économies sont passées d’une production à forte intensité de main-d’œuvre à une production à forte intensité de connaissances, ce qui a accru la valeur de la formation et de l’expertise. Nous entrons peut-être dans une nouvelle phase où l’intelligence elle-même devient un facteur de production financé par le capital et déployable à grande échelle, grâce à la puissance de calcul, à l’énergie, aux données et aux algorithmes.",
+    "Cette évolution change la répartition des gains. L’économie peut très bien croître, tandis qu’une part disproportionnée de la valeur nouvelle revient aux acteurs établis qui contrôlent déjà le capital, la puissance de calcul et les canaux de distribution. Les économies d’échelle et les effets de réseau renforcent cette concentration. Dans le même temps, à mesure que les contenus numériques deviennent abondants et peu coûteux, l’attention, la confiance et les actifs de propriété intellectuelle déjà établis pourraient se raréfier davantage.",
+    "Bien sûr, les percées techniques ne se traduisent pas d’emblée par de la valeur commerciale ou des rendements financiers. À chaque étape, la demande, la concurrence, la réglementation et la réflexivité des marchés influencent le résultat. L’une des grandes inconnues est aujourd’hui le décalage entre la vitesse des avancées technologiques et la lenteur avec laquelle nos institutions s’adaptent. Les modèles ouverts, les goulets d’étranglement techniques, les interventions des pouvoirs publics ou de nouvelles formes de propriété pourraient encore changer la donne.",
+    "J’ai néanmoins le sentiment que la question centrale de l’ère de l’intelligence est en train de changer. Il s’agit de moins en moins de savoir combien de connaissances une personne peut accumuler, et de plus en plus de savoir quelle capacité d’agir nous pouvons conserver quand l’intelligence cesse d’être rare. Si les règles de la création de valeur sont en train d’être réécrites, quelle place aurons-nous dans ce nouvel ordre et dans quelle mesure pourrons-nous réellement le façonner ?"
+  ],
+  "closing": "Ces opinions n’engagent que moi.",
+  "venue": "Essai personnel",
+  "category": "IA et société",
+  "coverAlt": "Courbes de rendement de Nvidia, Siemens Energy, SK Hynix, Anthropic et d’un fonds de semi-conducteurs, avec une rotation hypothétique atteignant 167 fois la mise de départ.",
+  "coverCaption": "Situational Awareness LP, Letter 5, p. 121. Le multiple de 167× résulte d’une rotation hypothétique qui sélectionne a posteriori le titre le plus performant de chaque année. Il ne correspond pas au rendement du fonds.",
+  "gallery": [
+    {
+      "alt": "Scores historiques de modèles d’IA et trois trajectoires de progression possibles en 2027.",
+      "caption": "Situational Awareness LP, Letter 5, p. 29. Trois scénarios de progression pour 2027, mesurés en années de progrès au rythme de 2024."
+    },
+    {
+      "alt": "Schéma de deux boucles d’amélioration reliant la puissance de calcul, l’efficacité algorithmique et les capacités de l’IA.",
+      "caption": "Situational Awareness LP, Letter 5, p. 31. Schéma illustrant deux boucles d’auto-amélioration récursive, l’une dans la recherche en IA, l’autre dans les infrastructures de calcul."
+    },
+    {
+      "alt": "Schéma comparant un chatbot, un stagiaire virtuel et un service virtuel composé de nombreux agents coordonnés.",
+      "caption": "Situational Awareness LP, Letter 5, p. 33. Du stagiaire virtuel, qui travaille sous supervision, au service virtuel, qui coordonne plusieurs agents."
+    },
+    {
+      "alt": "Graphique sur la part des dépenses d’exploitation consacrée à l’IA dans les entreprises du Fortune 500, chez Stripe, chez Situational Awareness LP et chez Anthropic.",
+      "caption": "Situational Awareness LP, Letter 5, p. 47. Comparaison des dépenses d’IA en proportion des dépenses d’exploitation. L’usage interne d’Anthropic est valorisé au tarif public."
+    },
+    {
+      "alt": "Graphique comparant la valeur de marché des entreprises américaines non financières et le coût de remplacement des actifs qu’elles détiennent.",
+      "caption": "Situational Awareness LP, Letter 5, p. 115. Comparaison entre la valeur de marché des entreprises américaines non financières et le coût de remplacement de leurs actifs."
+    },
+    {
+      "alt": "Extrait sur la Joconde et sur la valeur culturelle et historique d’une œuvre originale dans une économie où l’IA rend la production abondante.",
+      "caption": "Situational Awareness LP, Letter 5, p. 119. La Joconde sert d’exemple d’un bien dont la provenance et l’importance culturelle peuvent soutenir la valeur."
+    },
+    {
+      "alt": "Extrait sur la croissance de l’actif net du fonds au premier semestre et les mesures de gestion du risque évoquées dans le bilan de juillet.",
+      "caption": "Situational Awareness LP, Letter 5, p. 123. Le fonds revient sur sa croissance, la concentration de ses positions et le recours aux options pour se couvrir."
+    },
+    {
+      "alt": "Extrait sur le coût du capital, les conditions de financement et les interventions réglementaires dans le déploiement d’infrastructures d’IA.",
+      "caption": "Situational Awareness LP, Letter 5, p. 62. La lettre présente son point de vue sur l’influence du financement et de la réglementation sur la trajectoire de l’IA."
+    },
+    {
+      "alt": "Extrait de la conclusion sur la perspective d’une superintelligence et sur les défis sociétaux qu’elle soulèverait.",
+      "caption": "Situational Awareness LP, Letter 5, p. 148. En conclusion, la lettre élargit le propos des conséquences économiques aux défis auxquels la société pourrait être confrontée."
+    }
+  ],
+  "tags": [
+    "AI",
+    "DigitalEconomy",
+    "PoliticalEconomy",
+    "AIGovernance"
+  ]
+}

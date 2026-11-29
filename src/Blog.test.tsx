@@ -2,15 +2,22 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { chooseLanguage } from "./test/language";
-import { blogPosts, getBlogPost } from "./data/blog";
+import { blogPosts, getBlogPost, type BlogParagraph } from "./data/blog";
 import { locales } from "./i18n";
 
 const articleHash = "#/blog/death-and-the-maiden";
 const travelHash = "#/blog/between-tides-and-twilight";
+const aiHash = "#/blog/ai-productivity-and-competitive-advantage";
 const englishTitle = "Death & the Maiden: Beyond the Strings";
 const chineseTitle = "Death & the Maiden｜弦外之音";
 const concertPost = getBlogPost("death-and-the-maiden")!;
 const travelPost = getBlogPost("between-tides-and-twilight")!;
+const aiPost = getBlogPost("ai-productivity-and-competitive-advantage")!;
+
+function plainParagraph(paragraph: BlogParagraph): string {
+  return typeof paragraph === "string" ? paragraph
+    : paragraph.map((part) => typeof part === "string" ? part : part.text).join("");
+}
 
 function openBlog(url = articleHash) {
   window.history.replaceState(null, "", url);
@@ -126,7 +133,7 @@ describe("multilingual blog", () => {
     expect(screen.getByRole("article")).toHaveAttribute("lang", tag);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.title);
     expect(within(screen.getByRole("article")).getByText("Henry Yang")).toBeInTheDocument();
-    for (const paragraph of content.paragraphs) expect(screen.getByText(paragraph)).toBeInTheDocument();
+    for (const paragraph of content.paragraphs) expect(screen.getByText(plainParagraph(paragraph))).toBeInTheDocument();
     expect(screen.getByText(content.closing)).toBeInTheDocument();
     expect(screen.getByText(content.coverCaption)).toBeInTheDocument();
     expect(screen.getByRole("img", { name: content.gallery[0].alt })).toBeInTheDocument();
@@ -144,16 +151,16 @@ describe("multilingual blog", () => {
     view.unmount();
     render(<App />);
     expect(screen.getByRole("article")).toHaveAttribute("lang", tag);
-    expect(screen.getByText(content.paragraphs[0])).toBeInTheDocument();
+    expect(screen.getByText(plainParagraph(content.paragraphs[0]))).toBeInTheDocument();
   });
 
   it.each(locales)("shows translated $name titles and excerpts in the blog list", ({ code }) => {
     openBlog(`?lang=${code}#/blog`);
     const list = within(document.querySelector<HTMLElement>(".blog-list")!);
-    expect(list.getAllByRole("article")).toHaveLength(2);
+    expect(list.getAllByRole("article")).toHaveLength(3);
     expect(list.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent))
-      .toEqual([travelPost.content[code].title, concertPost.content[code].title]);
-    for (const post of [travelPost, concertPost]) {
+      .toEqual([aiPost.content[code].title, travelPost.content[code].title, concertPost.content[code].title]);
+    for (const post of [aiPost, travelPost, concertPost]) {
       expect(list.getByRole("heading", { level: 2, name: post.content[code].title })).toBeInTheDocument();
       expect(list.getByText(post.content[code].excerpt)).toBeInTheDocument();
     }
@@ -172,7 +179,7 @@ describe("multilingual blog", () => {
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.title);
       expect(document.title).toContain(content.title);
       expect(description.content).toBe(content.excerpt);
-      for (const paragraph of content.paragraphs) expect(screen.getByText(paragraph)).toBeInTheDocument();
+      for (const paragraph of content.paragraphs) expect(screen.getByText(plainParagraph(paragraph))).toBeInTheDocument();
       expect(screen.getByText(content.closing)).toBeInTheDocument();
       expect(within(article).getAllByRole("img").map((photo) => photo.getAttribute("src")))
         .toEqual([
@@ -224,15 +231,40 @@ describe("multilingual blog", () => {
     for (const selector of screen.getAllByRole("combobox")) expect(selector).toHaveAttribute("data-value", "de");
   });
 
-  it("promotes the October 11 story as the latest writing on the homepage", () => {
+  it("promotes the latest essay on the homepage", () => {
     openBlog("#/");
     const latest = within(document.querySelector<HTMLElement>(".home-blog")!);
     expect(latest.getAllByRole("article")).toHaveLength(1);
-    expect(latest.getByRole("heading", { level: 2, name: "Between Tides and Twilight" })).toBeInTheDocument();
-    expect(document.querySelector(".home-blog .blog-card__image img")).toHaveAttribute("src", travelPost.cover);
+    expect(latest.getByRole("heading", { level: 2, name: aiPost.content.en.title })).toBeInTheDocument();
+    expect(document.querySelector(".home-blog .blog-card__image img")).toHaveAttribute("src", aiPost.cover);
     expect(latest.queryByRole("heading", { name: englishTitle })).not.toBeInTheDocument();
     const link = latest.getByRole("link", { name: "Read story" });
-    expect(link).toHaveAttribute("href", travelHash);
+    expect(link).toHaveAttribute("href", aiHash);
+  });
+
+  it("renders the AI essay with its original wording, links, and all ten source crops", () => {
+    openBlog(aiHash);
+    const article = screen.getByRole("article");
+    const body = Array.from(article.querySelectorAll(".blog-prose > p"));
+    expect(body.map((paragraph) => paragraph.textContent)).toEqual([
+      ...aiPost.content.en.paragraphs.map(plainParagraph),
+      "Views are my own.",
+    ]);
+    const links = within(article);
+    expect(links.getByRole("link", { name: "Kate Kui" }))
+      .toHaveAttribute("href", "https://www.linkedin.com/in/katekui1229/");
+    expect(links.getByText("Kate Kui", { selector: "strong" })).toBeInTheDocument();
+    expect(links.getByText(/^what happens when intelligence/, { selector: "strong" })).toBeInTheDocument();
+    expect(links.getByRole("link", { name: "#AIGovernance" })).toHaveAttribute("href", aiPost.tagLinks?.AIGovernance);
+    expect(links.getByText("Originally written in English.")).toBeInTheDocument();
+    expect(links.getAllByRole("img").map((image) => image.getAttribute("src"))).toEqual([
+      aiPost.cover, ...aiPost.gallery.map(({ src }) => src),
+    ]);
+    expect(article.querySelectorAll(".blog-gallery--inline figure")).toHaveLength(9);
+    for (const image of links.getAllByRole("img")) {
+      expect(image).toHaveAccessibleName();
+      expect(image.closest("a")).toHaveAttribute("href", image.getAttribute("src"));
+    }
   });
 
   it("preserves the concert source and event date after generalizing the gallery", () => {
@@ -251,7 +283,7 @@ describe("multilingual blog", () => {
         const content = post.content[code];
         expect(Object.keys(content).sort()).toEqual(Object.keys(post.content.en).sort());
         for (const [key, value] of Object.entries(content)) {
-          if (key === "gallery") continue;
+          if (key === "gallery" || key === "paragraphs") continue;
           const strings = Array.isArray(value) ? value : [value];
           expect(strings.length).toBeGreaterThan(0);
           expect(strings.every((text) => typeof text === "string" && text.trim().length > 0)).toBe(true);
@@ -263,7 +295,8 @@ describe("multilingual blog", () => {
           expect(photo.caption.trim()).not.toHaveLength(0);
         }
         expect(content.paragraphs).toHaveLength(post.content.en.paragraphs.length);
-        if (code !== "en") expect(content.paragraphs[0]).not.toBe(post.content.en.paragraphs[0]);
+        expect(content.paragraphs.every((paragraph) => plainParagraph(paragraph).trim().length > 0)).toBe(true);
+        if (code !== "en") expect(plainParagraph(content.paragraphs[0])).not.toBe(plainParagraph(post.content.en.paragraphs[0]));
       }
     }
   });

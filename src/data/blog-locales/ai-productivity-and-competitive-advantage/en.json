@@ -1,0 +1,76 @@
+{
+  "title": "AI is making us more productive. Is it actually making us more competitive?",
+  "excerpt": "AI could democratise access to intelligence without democratising its economic returns.",
+  "paragraphs": [
+    [
+      "Yesterday, on my way to Shenzhen, I came across an essay by Feng Ji, the producer of Black Myth: Wukong, on the value of humanity in the post-AI era. This morning, I read Situational Awareness Letter 5 alongside investor ",
+      {
+        "text": "Kate Kui",
+        "href": "https://www.linkedin.com/in/katekui1229/",
+        "strong": true
+      },
+      "’s reflections on it."
+    ],
+    [
+      "Coming from tech, capital markets, and political economy, these three pieces all led me to the same question: ",
+      {
+        "text": "what happens when intelligence becomes abundant, while its ownership stays concentrated?",
+        "strong": true
+      }
+    ],
+    "My current take is that AI-driven productivity gains do not automatically translate into competitive advantage. As individuals, we may become far more capable, yet our relative economic standing might barely move if the overall supply of intelligence grows even faster. In other words, AI could democratise access to intelligence without democratising its economic returns.",
+    "Historically, economies shifted from labour-intensive to knowledge-intensive production, which made education and expertise increasingly valuable. We may now be entering a different phase, where intelligence itself becomes a scalable, capital-backed factor of production driven by compute, energy, data, and algorithms.",
+    "That shift changes who captures the upside. The economic pie may well grow, while a disproportionate share of the new value flows to incumbents who already control capital, compute, and distribution. Economies of scale and network effects only reinforce that concentration. Meanwhile, as digital output becomes cheap and abundant, attention, trust, and established IP could become even scarcer.",
+    "Of course, technical breakthroughs do not automatically turn into commercial value or investment returns. Every step along the way is shaped by demand, competition, regulation, and market reflexivity. One of the biggest unknowns right now is the gap between how fast the technology is moving and how slowly our institutions adapt. Open-source models, technical bottlenecks, policy intervention, or new ownership structures could still push things in a very different direction.",
+    "Still, it feels like the defining question of the intelligence age is shifting. It is less about how much knowledge an individual can accumulate, and more about how much agency we can keep when intelligence is no longer scarce. If the rules of value creation are being rewritten, where do we fit in the new order, and how much say do we actually have in shaping it?"
+  ],
+  "closing": "Views are my own.",
+  "venue": "Personal essay",
+  "category": "AI & society",
+  "coverAlt": "AI-related asset returns from 2023 to 2026, with a dashed hypothetical return from holding each year’s selected leader in hindsight.",
+  "coverCaption": "Situational Awareness Letter 5, p. 121. The 167× result assumes each period’s leader was picked in hindsight.",
+  "gallery": [
+    {
+      "alt": "Three projected paths for AI capability in 2027 against observed checkpoints.",
+      "caption": "Situational Awareness Letter 5, p. 29. Three scenarios for AI progress in 2027."
+    },
+    {
+      "alt": "A diagram showing how algorithmic improvements and expanded physical compute could reinforce each other.",
+      "caption": "Situational Awareness Letter 5, p. 31. Two loops of recursive self-improvement."
+    },
+    {
+      "alt": "Workflow diagrams comparing a chatbot, a supervised agent and a virtual department of agents.",
+      "caption": "Situational Awareness Letter 5, p. 33. From the virtual intern to the virtual department."
+    },
+    {
+      "alt": "A bar chart comparing estimated AI spending shares for the Fortune 500 average, Stripe, SALP and Anthropic.",
+      "caption": "Situational Awareness Letter 5, p. 47. Estimated AI spending as a share of operating expenses."
+    },
+    {
+      "alt": "A chart comparing US nonfinancial corporations’ market value with the replacement value of recorded physical assets and intellectual property.",
+      "caption": "Situational Awareness Letter 5, p. 115. What US companies are worth and what they own."
+    },
+    {
+      "alt": "An excerpt uses the Mona Lisa to explain why an original historical object may retain value as AI-generated output becomes abundant.",
+      "caption": "Situational Awareness Letter 5, p. 119. The Mona Lisa and the scarcity of historical artifacts."
+    },
+    {
+      "alt": "An excerpt recounts the fund’s rapid growth and changes to its risk management before July.",
+      "caption": "Situational Awareness Letter 5, p. 123. The fund’s July risk review."
+    },
+    {
+      "alt": "An excerpt discusses financing conditions, regulatory intervention and political opposition to data centres.",
+      "caption": "Situational Awareness Letter 5, p. 62. Capital costs, market reflexivity and regulation."
+    },
+    {
+      "alt": "The letter’s closing paragraphs turn from the economics of AI to longer-term societal challenges.",
+      "caption": "Situational Awareness Letter 5, p. 148. Excerpt from the closing remarks."
+    }
+  ],
+  "tags": [
+    "AI",
+    "DigitalEconomy",
+    "PoliticalEconomy",
+    "AIGovernance"
+  ]
+}

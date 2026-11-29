@@ -5,6 +5,7 @@
 .blog-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; padding-block: 32px; align-items: center; border-bottom: 1px solid var(--line); }
 .blog-card__image { display: block; overflow: hidden; background: var(--surface); border-radius: 4px; }
 .blog-card__image img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
+.blog-card__image--contain img { object-fit: contain; }
 .blog-card__image:hover img { transform: scale(1.025); }
 .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .blog-card h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.025em; margin-top: 20px; }
@@ -27,12 +28,15 @@
 .blog-article figcaption { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 12px; }
 .blog-prose { max-width: 700px; margin: 52px auto 0; }
 .blog-prose > p { font-family: Georgia, "Noto Sans SC Variable", "Microsoft YaHei", serif; font-size: 19px; line-height: 1.9; color: var(--ink); margin-bottom: 28px; overflow-wrap: break-word; }
+.blog-prose > p a, .blog-tags a { text-decoration: underline; text-underline-offset: .18em; }
 .blog-article[lang="zh-CN"] .blog-prose > p { font-family: var(--body); font-size: 18px; line-height: 2; }
 .blog-prose > .blog-prose__closing { font-size: 24px; line-height: 1.65; padding-left: 24px; margin-block: 40px; border-left: 2px solid var(--line); }
 .blog-article[lang="zh-CN"] .blog-prose > .blog-prose__closing { font-size: 23px; }
 .blog-gallery { display: grid; gap: 28px 24px; margin-block: 44px 36px; }
 .blog-gallery--multiple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.blog-gallery--inline { margin-block: 28px 40px; }
 .blog-gallery figure { min-width: 0; }
+.blog-gallery figure > a, .blog-article__cover > a { display: block; }
 .blog-gallery img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .blog-tags { flex-wrap: wrap; }
 .blog-article__source { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px; }

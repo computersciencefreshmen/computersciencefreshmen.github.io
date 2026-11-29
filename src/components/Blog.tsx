@@ -1,4 +1,7 @@
-import { blogPosts, formatBlogDate, getBlogPost, type BlogPost } from "../data/blog";
+import { Fragment } from "react";
+import {
+  blogPosts, formatBlogDate, getBlogPost, type BlogContent, type BlogImage, type BlogParagraph, type BlogPost,
+} from "../data/blog";
 import { translate } from "../i18n";
 import type { Locale } from "../types";
 import { ArrowUpRight } from "./Icons";
@@ -15,7 +18,7 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
   const articleLocale = locale === "zh" ? "zh-CN" : locale;
   return (
     <article className="blog-card">
-      <a className="blog-card__image" href={`#/blog/${post.slug}`} aria-label={content.title} lang={articleLocale}>
+      <a className={`blog-card__image${post.coverFit === "contain" ? " blog-card__image--contain" : ""}`} href={`#/blog/${post.slug}`} aria-label={content.title} lang={articleLocale}>
         <img src={post.cover} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" />
       </a>
       <div className="blog-card__copy">
@@ -29,6 +32,37 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
         </a>
       </div>
     </article>
+  );
+}
+
+function ParagraphText({ paragraph }: { paragraph: BlogParagraph }) {
+  if (typeof paragraph === "string") return paragraph;
+  return paragraph.map((part, index) => {
+    if (typeof part === "string") return <Fragment key={index}>{part}</Fragment>;
+    const text = part.strong ? <strong>{part.text}</strong> : part.text;
+    return part.href
+      ? <a key={index} href={part.href}>{text}</a>
+      : <Fragment key={index}>{text}</Fragment>;
+  });
+}
+
+function ArticleFigure({
+  photo, copy, cover = false, linkOriginal = false,
+}: {
+  photo: BlogImage;
+  copy: BlogContent["gallery"][number];
+  cover?: boolean;
+  linkOriginal?: boolean;
+}) {
+  const image = (
+    <img src={photo.src} alt={copy.alt} width={photo.width} height={photo.height}
+      loading={cover ? undefined : "lazy"} fetchPriority={cover ? "high" : undefined} />
+  );
+  return (
+    <figure className={cover ? "blog-article__cover" : undefined}>
+      {linkOriginal ? <a href={photo.src} target="_blank" rel="noreferrer">{image}</a> : image}
+      <figcaption>{copy.caption}</figcaption>
+    </figure>
   );
 }
 
@@ -77,6 +111,8 @@ export function Blog({ locale, slug, onChangeLocale }: BlogProps) {
 
   const content = post.content[locale];
   const articleLocale = locale === "zh" ? "zh-CN" : locale;
+  const figures = post.gallery.map((photo, index) => ({ photo, copy: content.gallery[index] }));
+  const endFigures = figures.filter(({ photo }) => photo.afterParagraph === undefined);
   return (
     <section className="page-section blog-article-page">
       <div className="blog-article-toolbar">
@@ -98,26 +134,41 @@ export function Blog({ locale, slug, onChangeLocale }: BlogProps) {
           </div>
           <p className="blog-article__venue">{content.venue}{post.concertDate && <> <span aria-hidden="true">·</span> <time dateTime={post.concertDate}>{formatBlogDate(post.concertDate, locale)}</time></>}</p>
         </header>
-        <figure className="blog-article__cover">
-          <img src={post.cover} alt={content.coverAlt} width={post.coverWidth} height={post.coverHeight} fetchPriority="high" />
-          <figcaption>{content.coverCaption}</figcaption>
-        </figure>
+        <ArticleFigure
+          photo={{ src: post.cover, width: post.coverWidth, height: post.coverHeight }}
+          copy={{ alt: content.coverAlt, caption: content.coverCaption }}
+          cover linkOriginal={post.coverFit === "contain"}
+        />
         <div className="blog-prose">
-          {content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {content.paragraphs.map((paragraph, index) => {
+            const inlineFigures = figures.filter(({ photo }) => photo.afterParagraph === index);
+            return (
+              <Fragment key={index}>
+                <p><ParagraphText paragraph={paragraph} /></p>
+                {inlineFigures.length > 0 && (
+                  <div className="blog-gallery blog-gallery--inline">
+                    {inlineFigures.map(({ photo, copy }) => (
+                      <ArticleFigure key={photo.src} photo={photo} copy={copy} linkOriginal />
+                    ))}
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
           <p className="blog-prose__closing">{content.closing}</p>
-          <div className={`blog-gallery${post.gallery.length > 1 ? " blog-gallery--multiple" : ""}`}>
-            {post.gallery.map((photo, index) => (
-              <figure key={photo.src}>
-                <img src={photo.src} alt={content.gallery[index].alt} width={photo.width} height={photo.height} loading="lazy" />
-                <figcaption>{content.gallery[index].caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          {endFigures.length > 0 && (
+            <div className={`blog-gallery${endFigures.length > 1 ? " blog-gallery--multiple" : ""}`}>
+              {endFigures.map(({ photo, copy }) => <ArticleFigure key={photo.src} photo={photo} copy={copy} />)}
+            </div>
+          )}
           <ul className="tag-list blog-tags">
-            {content.tags.map((tag) => <li key={tag}>{tag}</li>)}
+            {content.tags.map((tag) => {
+              const href = post.tagLinks?.[tag];
+              return <li key={tag}>{href ? <a href={href}>#{tag}</a> : tag}</li>;
+            })}
           </ul>
           <div className="blog-article__source" lang={locale === "zh" ? "zh-CN" : locale}>
-            <p>{translate(locale, "Originally written in Chinese.")}</p>
+            <p>{translate(locale, post.originalLanguage === "en" ? "Originally written in English." : "Originally written in Chinese.")}</p>
             {post.source && <a className="text-link" href={post.source.url} target="_blank" rel="noreferrer">{post.source.label}<ArrowUpRight size={14} /></a>}
           </div>
         </div>

@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ('en', 'zh', 'de', 'fr', 'it', 'ru', 'es', 'uk')
-DEFAULT_SLUGS = ('between-tides-and-twilight', 'death-and-the-maiden')
+DEFAULT_SLUGS = ('ai-productivity-and-competitive-advantage', 'between-tides-and-twilight', 'death-and-the-maiden')
 TRAVEL_PHOTOS = [
     '/blog/between-tides-and-twilight/victoria-harbour-sunset.webp',
     '/blog/between-tides-and-twilight/peel-street-evening.webp',
@@ -16,6 +16,12 @@ TRAVEL_PHOTOS = [
     '/blog/between-tides-and-twilight/hong-kong-island-night.webp',
     '/blog/between-tides-and-twilight/happy-valley-racing.webp',
 ]
+
+
+def plain_paragraph(paragraph: str | list) -> str:
+    if isinstance(paragraph, str):
+        return paragraph
+    return ''.join(part if isinstance(part, str) else part['text'] for part in paragraph)
 
 
 def load_posts() -> dict:
@@ -30,12 +36,12 @@ def load_posts() -> dict:
         assert set(post['content']) == set(LOCALES), f"Missing locales: {post['slug']}"
         for code in LOCALES:
             content = post['content'][code]
-            assert len(content['paragraphs']) == 2, (post['slug'], code)
+            assert len(content['paragraphs']) == len(post['content']['en']['paragraphs']), (post['slug'], code)
             assert len(content['gallery']) == len(post['gallery']), (post['slug'], code)
-            assert all(paragraph.strip() for paragraph in content['paragraphs'])
+            assert all(plain_paragraph(paragraph).strip() for paragraph in content['paragraphs'])
             assert all(photo['alt'].strip() and photo['caption'].strip() for photo in content['gallery'])
             if code != 'en':
-                assert content['paragraphs'][0] != post['content']['en']['paragraphs'][0]
+                assert plain_paragraph(content['paragraphs'][0]) != plain_paragraph(post['content']['en']['paragraphs'][0])
     return {post['slug']: post for post in posts}
 
 
@@ -51,9 +57,10 @@ def check_article(page, post: dict, code: str, width: int) -> None:
     expect(page.get_by_role('combobox')).to_have_count(2)
     for selector in page.get_by_role('combobox').all():
         expect(selector).to_have_attribute('data-value', code)
-    for paragraph in [*content['paragraphs'], content['closing']]:
-        expect(article.get_by_text(paragraph, exact=True)).to_be_visible()
-    expect(article.locator('.blog-tags li')).to_have_text(content['tags'])
+    paragraphs = [plain_paragraph(paragraph) for paragraph in content['paragraphs']]
+    expect(article.locator('.blog-prose > p')).to_have_text([*paragraphs, content['closing']])
+    tag_links = post.get('tagLinks', {})
+    expect(article.locator('.blog-tags li')).to_have_text([f'#{tag}' if tag in tag_links else tag for tag in content['tags']])
     expect(article.locator('time')).to_have_count(2 if post.get('concertDate') else 1)
     expect(article.locator(f'time[datetime="{post["publishedAt"]}"]')).to_have_count(1)
     if post.get('concertDate'):

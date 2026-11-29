@@ -1,0 +1,76 @@
+{
+  "title": "KI macht uns produktiver. Macht sie uns auch wettbewerbsfähiger?",
+  "excerpt": "Über Produktivität, konzentrierte Eigentumsverhältnisse und unseren Handlungsspielraum, wenn Intelligenz im Überfluss verfügbar wird.",
+  "paragraphs": [
+    [
+      "Gestern bin ich auf dem Weg nach Shenzhen auf einen Essay von Feng Ji gestoßen, dem Produzenten von Black Myth: Wukong. Darin geht es um den Wert des Menschlichen im Zeitalter nach dem Aufkommen der KI. Heute Morgen habe ich den fünften Brief von Situational Awareness und die Überlegungen gelesen, die sich die Investorin ",
+      {
+        "text": "Kate Kui",
+        "href": "https://www.linkedin.com/in/katekui1229/",
+        "strong": true
+      },
+      " dazu gemacht hat."
+    ],
+    [
+      "Aus den unterschiedlichen Blickwinkeln von Technologie, Kapitalmärkten und politischer Ökonomie haben mich alle drei Texte zu derselben Frage geführt: ",
+      {
+        "text": "Was geschieht, wenn Intelligenz im Überfluss verfügbar ist, das Eigentum daran aber konzentriert bleibt?",
+        "strong": true
+      }
+    ],
+    "Aus meiner Sicht führen Produktivitätsgewinne durch KI nicht automatisch zu Wettbewerbsvorteilen. Unsere individuellen Fähigkeiten können erheblich wachsen, während sich unsere relative wirtschaftliche Stellung kaum verändert, wenn das Gesamtangebot an Intelligenz noch schneller zunimmt. Anders gesagt: KI könnte den Zugang zu Intelligenz demokratisieren, ohne ihre wirtschaftlichen Erträge breiter zu verteilen.",
+    "In der Vergangenheit entwickelte sich die Wirtschaft von einer arbeitsintensiven zu einer wissensintensiven Produktion, wodurch Bildung und Fachwissen zunehmend an Wert gewannen. Heute treten wir womöglich in eine neue Phase ein, in der Intelligenz selbst zum skalierbaren, kapitalfinanzierten Produktionsfaktor wird, getragen von Rechenleistung, Energie, Daten und Algorithmen.",
+    "Damit ändert sich, wem die Gewinne zufallen. Die Wirtschaftsleistung kann durchaus wachsen, während ein überproportionaler Teil der neu geschaffenen Werte an etablierte Akteure fließt, die bereits Kapital, Rechenleistung und Vertriebswege kontrollieren. Skalenvorteile und Netzwerkeffekte verstärken diese Konzentration. Zugleich könnten Aufmerksamkeit, Vertrauen und etablierte geistige Eigentumsrechte noch knapper werden, wenn digitale Inhalte günstig und im Überfluss verfügbar sind.",
+    "Technische Durchbrüche führen natürlich nicht automatisch zu wirtschaftlich tragfähigen Produkten oder Anlagerenditen. Jeder Schritt auf diesem Weg hängt von Nachfrage, Wettbewerb und Regulierung ab und davon, wie Markterwartungen und tatsächliche Entwicklungen aufeinander zurückwirken. Eine der größten Unbekannten ist für mich derzeit die Kluft zwischen der Geschwindigkeit des technischen Fortschritts und dem langsamen Anpassungstempo unserer Institutionen. Open-Source-Modelle, technische Engpässe, politische Eingriffe oder neue Eigentumsformen könnten die Entwicklung noch in eine ganz andere Richtung lenken.",
+    "Trotzdem habe ich das Gefühl, dass sich die zentrale Frage des Zeitalters der Intelligenz verschiebt. Es geht immer weniger darum, wie viel Wissen Einzelne anhäufen können, und immer mehr darum, wie viel Handlungsspielraum uns bleibt, wenn Intelligenz kein knappes Gut mehr ist. Wenn die Regeln der Wertschöpfung neu geschrieben werden, welchen Platz nehmen wir in dieser neuen Ordnung ein, und wie viel können wir bei ihrer Gestaltung wirklich mitbestimmen?"
+  ],
+  "closing": "Die Ansichten in diesem Beitrag sind meine eigenen.",
+  "venue": "Persönlicher Essay",
+  "category": "KI und Gesellschaft",
+  "coverAlt": "Renditekurven für Nvidia, Siemens Energy, SK Hynix, Anthropic und einen Halbleiter-ETF sowie eine hypothetische Rotation mit dem 167-Fachen des Anfangswerts.",
+  "coverCaption": "Situational Awareness LP, Letter 5, S. 121. Bei der hypothetischen Rotation wurde rückblickend jeweils der renditestärkste Titel des Jahres gewählt. Das 167-Fache entspricht keiner Fondsrendite.",
+  "gallery": [
+    {
+      "alt": "Historische Leistungswerte von KI-Modellen und drei mögliche Entwicklungspfade für 2027.",
+      "caption": "Situational Awareness LP, Letter 5, S. 29. Drei Szenarien für 2027, gemessen in Jahren des Fortschritts im Tempo von 2024."
+    },
+    {
+      "alt": "Diagramm mit zwei Rückkopplungsschleifen zwischen Rechenleistung, algorithmischer Effizienz und KI-Fähigkeiten.",
+      "caption": "Situational Awareness LP, Letter 5, S. 31. Zwei schematische Schleifen rekursiver Selbstverbesserung, eine in der KI-Forschung und eine beim Ausbau der Recheninfrastruktur."
+    },
+    {
+      "alt": "Schaubild mit einem Chatbot, einem virtuellen Praktikanten und einer virtuellen Abteilung aus vielen koordinierten Agenten.",
+      "caption": "Situational Awareness LP, Letter 5, S. 33. Vom virtuellen Praktikanten, der unter Aufsicht arbeitet, zur virtuellen Abteilung, die mehrere Agenten koordiniert."
+    },
+    {
+      "alt": "Diagramm zum Anteil der KI-Ausgaben an den Betriebsausgaben bei Fortune-500-Unternehmen, Stripe, Situational Awareness LP und Anthropic.",
+      "caption": "Situational Awareness LP, Letter 5, S. 47. Die KI-Ausgaben im Verhältnis zu den Betriebsausgaben. Anthropic bewertet die interne Nutzung zu Listenpreisen."
+    },
+    {
+      "alt": "Diagramm zum Marktwert von US-Unternehmen außerhalb des Finanzsektors und zu den Wiederbeschaffungskosten ihrer Vermögenswerte.",
+      "caption": "Situational Awareness LP, Letter 5, S. 115. Der Marktwert von US-Unternehmen außerhalb des Finanzsektors im Vergleich zu den Wiederbeschaffungskosten ihrer Vermögenswerte."
+    },
+    {
+      "alt": "Textauszug über die Mona Lisa und den kulturhistorischen Wert eines Originals in einer Wirtschaft mit leicht verfügbaren KI-Erzeugnissen.",
+      "caption": "Situational Awareness LP, Letter 5, S. 119. Die Mona Lisa dient als Beispiel für ein Gut, dessen Herkunft und kulturelle Bedeutung seinen Wert stützen können."
+    },
+    {
+      "alt": "Textauszug zum Anstieg des Nettofondsvermögens im ersten Halbjahr und zu den im Juli-Rückblick erörterten Maßnahmen zur Risikobegrenzung.",
+      "caption": "Situational Awareness LP, Letter 5, S. 123. Der Fonds blickt auf sein Wachstum, die Konzentration seiner Positionen und den Einsatz von Optionen zur Absicherung zurück."
+    },
+    {
+      "alt": "Textauszug über Kapitalkosten, Finanzierungsbedingungen und regulatorische Eingriffe beim Ausbau der KI-Infrastruktur.",
+      "caption": "Situational Awareness LP, Letter 5, S. 62. Der Brief erläutert, wie Finanzierung und Regulierung aus Sicht des Fonds die KI-Entwicklung beeinflussen könnten."
+    },
+    {
+      "alt": "Textauszug aus dem Schluss über mögliche Superintelligenz und die damit verbundenen gesellschaftlichen Herausforderungen.",
+      "caption": "Situational Awareness LP, Letter 5, S. 148. Der Schluss weitet den Blick von den wirtschaftlichen Folgen auf die Herausforderungen für die Gesellschaft aus."
+    }
+  ],
+  "tags": [
+    "AI",
+    "DigitalEconomy",
+    "PoliticalEconomy",
+    "AIGovernance"
+  ]
+}

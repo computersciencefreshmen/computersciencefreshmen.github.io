@@ -1,0 +1,76 @@
+{
+  "title": "L’IA ci rende più produttivi. Ci rende davvero più competitivi?",
+  "excerpt": "Che cosa succede quando l’intelligenza diventa abbondante, ma la sua proprietà resta concentrata?",
+  "paragraphs": [
+    [
+      "Ieri, mentre andavo a Shenzhen, mi sono imbattuto in un saggio di Feng Ji, produttore di Black Myth: Wukong, sul valore dell’umanità nell’era post-IA. Stamattina ho letto Situational Awareness Letter 5 insieme alle riflessioni dell’investitrice ",
+      {
+        "text": "Kate Kui",
+        "href": "https://www.linkedin.com/in/katekui1229/",
+        "strong": true
+      },
+      " sulla lettera."
+    ],
+    [
+      "Da prospettive diverse, quella della tecnologia, quella dei mercati dei capitali e quella dell’economia politica, questi tre contributi mi hanno portato alla stessa domanda: ",
+      {
+        "text": "che cosa succede quando l’intelligenza diventa abbondante, ma la sua proprietà resta concentrata?",
+        "strong": true
+      }
+    ],
+    "Per come la vedo oggi, i guadagni di produttività generati dall’IA non si traducono automaticamente in un vantaggio competitivo. Come individui, potremmo diventare molto più capaci, eppure la nostra posizione economica relativa potrebbe cambiare ben poco se l’offerta complessiva di intelligenza crescesse ancora più in fretta. In altre parole, l’IA potrebbe democratizzare l’accesso all’intelligenza senza democratizzarne i ritorni economici.",
+    "Storicamente, le economie sono passate da una produzione ad alta intensità di lavoro a una ad alta intensità di conoscenza, accrescendo il valore dell’istruzione e delle competenze specialistiche. Oggi potremmo entrare in una fase diversa, in cui l’intelligenza stessa diventa un fattore di produzione che può crescere su larga scala grazie al capitale e si fonda sulla capacità di calcolo, sull’energia, sui dati e sugli algoritmi.",
+    "Questo cambiamento incide su chi si appropria dei benefici. L’economia può benissimo crescere, mentre una quota sproporzionata del nuovo valore va agli operatori già affermati che controllano il capitale, la capacità di calcolo e i canali di distribuzione. Le economie di scala e gli effetti di rete non fanno che rafforzare questa concentrazione. Nel frattempo, man mano che i contenuti digitali diventano economici e abbondanti, l’attenzione, la fiducia e la proprietà intellettuale consolidata potrebbero diventare ancora più scarse.",
+    "Naturalmente, le svolte tecnologiche non si trasformano automaticamente in valore commerciale o rendimenti per gli investitori. Ogni passaggio è condizionato dalla domanda, dalla concorrenza, dalla regolamentazione e dalla riflessività dei mercati. Una delle maggiori incognite oggi è il divario tra la velocità con cui avanza la tecnologia e la lentezza con cui si adattano le nostre istituzioni. I modelli open source, i colli di bottiglia tecnici, gli interventi pubblici o nuove forme di proprietà potrebbero ancora imprimere una direzione molto diversa.",
+    "Eppure ho l’impressione che stia cambiando la domanda che definisce l’era dell’intelligenza. Conta sempre meno quanta conoscenza possa accumulare un individuo, e sempre di più quanta capacità di agire possiamo conservare quando l’intelligenza non è più scarsa. Se si stanno riscrivendo le regole della creazione di valore, quale posto occupiamo nel nuovo ordine e quanta voce in capitolo abbiamo davvero nel definirlo?"
+  ],
+  "closing": "Le opinioni espresse sono personali.",
+  "venue": "Saggio personale",
+  "category": "IA e società",
+  "coverAlt": "Grafico sulla successione degli investimenti legati all’IA. La rotazione annuale tra i titoli migliori avrebbe prodotto, in uno scenario ipotetico costruito a posteriori, un rendimento pari a 167 volte il capitale iniziale.",
+  "coverCaption": "Situational Awareness LP, Letter 5, p. 121. Il multiplo di 167× deriva da una rotazione ipotetica tra i titoli migliori individuati a posteriori.",
+  "gallery": [
+    {
+      "alt": "Grafico con tre scenari di progresso dell’IA nel 2027, dal ventesimo all’ottantesimo percentile.",
+      "caption": "Situational Awareness LP, Letter 5, p. 29. Tre scenari per il progresso dell’IA nel 2027."
+    },
+    {
+      "alt": "Il grafico illustra due cicli di auto-miglioramento ricorsivo dell’IA e il loro legame con le risorse di calcolo.",
+      "caption": "Situational Awareness LP, Letter 5, p. 31. I due cicli di auto-miglioramento ricorsivo ipotizzati nella lettera."
+    },
+    {
+      "alt": "Schema che confronta un chatbot, uno stagista virtuale e un reparto virtuale con più agenti.",
+      "caption": "Situational Awareness LP, Letter 5, p. 33. Dallo stagista virtuale al reparto virtuale."
+    },
+    {
+      "alt": "Grafico a barre della spesa per l’IA come percentuale dei costi operativi per le aziende Fortune 500, Stripe, SALP e Anthropic.",
+      "caption": "Situational Awareness LP, Letter 5, p. 47. La spesa per l’IA come quota dei costi operativi."
+    },
+    {
+      "alt": "Grafico che confronta il valore di mercato delle imprese non finanziarie statunitensi con il costo di sostituzione dei loro attivi.",
+      "caption": "Situational Awareness LP, Letter 5, p. 115. Il valore delle imprese statunitensi e gli attivi che possiedono."
+    },
+    {
+      "alt": "Estratto sulla Gioconda e sul valore che i beni storici potrebbero conservare in un’economia dell’abbondanza.",
+      "caption": "Situational Awareness LP, Letter 5, p. 119. La Gioconda e la scarsità dei beni storici."
+    },
+    {
+      "alt": "Estratto in cui il fondo ripercorre ciò che è accaduto a luglio e descrive le misure adottate per contenere il rischio.",
+      "caption": "Situational Awareness LP, Letter 5, p. 123. Il riesame degli eventi di luglio e delle misure di gestione del rischio."
+    },
+    {
+      "alt": "Estratto sulla riflessività tra le condizioni di finanziamento e gli investimenti in infrastrutture, e sui possibili ostacoli normativi.",
+      "caption": "Situational Awareness LP, Letter 5, p. 62. Condizioni di finanziamento e vincoli normativi."
+    },
+    {
+      "alt": "Paragrafi conclusivi della lettera sulla possibile evoluzione dall’IA generale alla superintelligenza e sulle sfide che ne deriverebbero.",
+      "caption": "Situational Awareness LP, Letter 5, p. 148. Considerazioni finali sul percorso verso la superintelligenza."
+    }
+  ],
+  "tags": [
+    "AI",
+    "DigitalEconomy",
+    "PoliticalEconomy",
+    "AIGovernance"
+  ]
+}
