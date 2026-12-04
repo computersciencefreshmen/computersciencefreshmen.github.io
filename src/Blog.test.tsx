@@ -8,12 +8,14 @@ import { locales } from "./i18n";
 const articleHash = "#/blog/death-and-the-maiden";
 const travelHash = "#/blog/between-tides-and-twilight";
 const aiHash = "#/blog/ai-advantage";
+const cheapIntelligenceHash = "#/blog/when-intelligence-becomes-cheap";
 const previousAiHash = "#/blog/ai-productivity-and-competitive-advantage";
 const englishTitle = "Death & the Maiden: Beyond the Strings";
 const chineseTitle = "Death & the Maiden｜弦外之音";
 const concertPost = getBlogPost("death-and-the-maiden")!;
 const travelPost = getBlogPost("between-tides-and-twilight")!;
 const aiPost = getBlogPost("ai-advantage")!;
+const cheapIntelligencePost = getBlogPost("when-intelligence-becomes-cheap")!;
 
 function plainParagraph(paragraph: BlogParagraph): string {
   return typeof paragraph === "string" ? paragraph
@@ -135,8 +137,8 @@ describe("multilingual blog", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.title);
     expect(within(screen.getByRole("article")).getByText("Henry Yang")).toBeInTheDocument();
     for (const paragraph of content.paragraphs) expect(screen.getByText(plainParagraph(paragraph))).toBeInTheDocument();
-    expect(screen.getByText(content.closing)).toBeInTheDocument();
-    expect(screen.getByText(content.coverCaption)).toBeInTheDocument();
+    expect(screen.getByText(content.closing!)).toBeInTheDocument();
+    expect(screen.getByText(content.coverCaption!)).toBeInTheDocument();
     expect(screen.getByRole("img", { name: content.gallery[0].alt })).toBeInTheDocument();
     expect(document.title).toContain(content.title);
     expect(document.title).toMatch(/^Henry Yang — /);
@@ -158,10 +160,11 @@ describe("multilingual blog", () => {
   it.each(locales)("shows translated $name titles and excerpts in the blog list", ({ code }) => {
     openBlog(`?lang=${code}#/blog`);
     const list = within(document.querySelector<HTMLElement>(".blog-list")!);
-    expect(list.getAllByRole("article")).toHaveLength(3);
+    const expectedPosts = [cheapIntelligencePost, aiPost, travelPost, concertPost];
+    expect(list.getAllByRole("article")).toHaveLength(expectedPosts.length);
     expect(list.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent))
-      .toEqual([aiPost.content[code].title, travelPost.content[code].title, concertPost.content[code].title]);
-    for (const post of [aiPost, travelPost, concertPost]) {
+      .toEqual(expectedPosts.map((post) => post.content[code].title));
+    for (const post of expectedPosts) {
       expect(list.getByRole("heading", { level: 2, name: post.content[code].title })).toBeInTheDocument();
       expect(list.getByText(post.content[code].excerpt)).toBeInTheDocument();
     }
@@ -181,7 +184,7 @@ describe("multilingual blog", () => {
       expect(document.title).toContain(content.title);
       expect(description.content).toBe(content.excerpt);
       for (const paragraph of content.paragraphs) expect(screen.getByText(plainParagraph(paragraph))).toBeInTheDocument();
-      expect(screen.getByText(content.closing)).toBeInTheDocument();
+      expect(screen.getByText(content.closing!)).toBeInTheDocument();
       expect(within(article).getAllByRole("img").map((photo) => photo.getAttribute("src")))
         .toEqual([
           "/blog/between-tides-and-twilight/victoria-harbour-sunset.webp",
@@ -191,7 +194,7 @@ describe("multilingual blog", () => {
           "/blog/between-tides-and-twilight/happy-valley-racing.webp",
         ]);
       expect(screen.getByRole("img", { name: content.coverAlt })).toHaveAccessibleName();
-      expect(screen.getByText(content.coverCaption)).toBeInTheDocument();
+      expect(screen.getByText(content.coverCaption!)).toBeInTheDocument();
       for (const photo of content.gallery) {
         expect(screen.getByRole("img", { name: photo.alt })).toHaveAccessibleName();
         expect(screen.getByText(photo.caption)).toBeInTheDocument();
@@ -236,11 +239,29 @@ describe("multilingual blog", () => {
     openBlog("#/");
     const latest = within(document.querySelector<HTMLElement>(".home-blog")!);
     expect(latest.getAllByRole("article")).toHaveLength(1);
-    expect(latest.getByRole("heading", { level: 2, name: aiPost.content.en.title })).toBeInTheDocument();
-    expect(document.querySelector(".home-blog .blog-card__image img")).toHaveAttribute("src", aiPost.cover);
+    expect(latest.getByRole("heading", { level: 2, name: "When Intelligence Becomes Cheap" })).toBeInTheDocument();
+    expect(latest.queryByRole("img")).not.toBeInTheDocument();
     expect(latest.queryByRole("heading", { name: englishTitle })).not.toBeInTheDocument();
     const link = latest.getByRole("link", { name: "Read story" });
-    expect(link).toHaveAttribute("href", aiHash);
+    expect(link).toHaveAttribute("href", cheapIntelligenceHash);
+  });
+
+  it.each(locales)("publishes the December essay in $name with the author's closing disclaimer", ({ code, tag }) => {
+    openBlog(`?lang=${code}${cheapIntelligenceHash}`);
+    const article = screen.getByRole("article");
+    const { title, paragraphs } = cheapIntelligencePost.content[code];
+    expect(article).toHaveAttribute("lang", tag);
+    expect(within(article).getByRole("heading", { level: 1 })).toHaveTextContent(title);
+    expect(article.querySelector('time[datetime="2026-12-04"]')).toBeInTheDocument();
+    expect(Array.from(article.querySelectorAll(".blog-prose > p"), (paragraph) => paragraph.textContent))
+      .toEqual(paragraphs.map(plainParagraph));
+    expect(within(article).queryByRole("img")).not.toBeInTheDocument();
+    const footer = article.querySelector(".blog-article__disclaimer");
+    expect(footer?.lastElementChild).toHaveAttribute("lang", "en");
+    expect(footer?.lastElementChild?.textContent)
+      .toBe("Disclaimer: None of the above is AI-generated; all views and experiences are my own, typos included");
+    expect(footer?.children).toHaveLength(code === "zh" ? 1 : 2);
+    if (code !== "zh") expect(footer?.firstElementChild).toHaveTextContent(cheapIntelligencePost.disclaimer!.translationNotes[code]);
   });
 
   it("renders the AI essay with its original wording, links, and all ten source crops", () => {

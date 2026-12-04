@@ -3,6 +3,7 @@
 .home-blog .section-heading { margin-bottom: 32px; }
 .blog-list { border-top: 1px solid var(--line); }
 .blog-card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; padding-block: 32px; align-items: center; border-bottom: 1px solid var(--line); }
+.blog-card--text { grid-template-columns: minmax(0, 1fr); }
 .blog-card__image { display: block; overflow: hidden; background: var(--surface); border-radius: 4px; }
 .blog-card__image img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
 .blog-card__image--contain img { object-fit: contain; }
@@ -42,6 +43,8 @@
 .blog-article__source { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px; }
 .blog-article__source p, .blog-article__source a { font-size: 12px; }
 .blog-article__source a { flex: 0 0 auto; white-space: nowrap; }
+.blog-article__disclaimer { margin-top: 12px; font-size: 14px; line-height: 1.7; }
+.blog-article__disclaimer p + p { margin-top: 8px; }
 @media (min-width: 1101px) and (max-width: 1399px) {
   .site-nav { gap: 14px; }
   .site-header { gap: 16px; padding-inline: 18px; }

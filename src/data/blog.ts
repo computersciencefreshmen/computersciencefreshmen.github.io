@@ -15,6 +15,7 @@ import twilightRu from "./blog-locales/between-tides-and-twilight/ru.json";
 import twilightEs from "./blog-locales/between-tides-and-twilight/es.json";
 import twilightUk from "./blog-locales/between-tides-and-twilight/uk.json";
 import { aiProductivityPost } from "./aiProductivityPost";
+import { cheapIntelligencePost } from "./cheapIntelligencePost";
 
 export interface BlogImage {
   src: string;
@@ -29,35 +30,38 @@ export interface BlogContent {
   title: string;
   excerpt: string;
   paragraphs: BlogParagraph[];
-  closing: string;
-  venue: string;
+  closing?: string;
+  venue?: string;
   category: string;
-  coverAlt: string;
-  coverCaption: string;
+  coverAlt?: string;
+  coverCaption?: string;
   gallery: Array<{ alt: string; caption: string }>;
   tags: string[];
 }
 
-export interface BlogPost {
+interface BlogPostData {
   slug: string;
   aliases?: string[];
   author: string;
   publishedAt: string;
   concertDate?: string;
-  cover: string;
-  coverWidth: number;
-  coverHeight: number;
-  coverFit?: "contain";
   gallery: BlogImage[];
   source?: { label: string; url: string };
   originalLanguage?: "en";
+  disclaimer?: { text: string; translationNotes: Record<Exclude<Locale, "zh">, string> };
   tagLinks?: Record<string, string>;
   content: Record<Locale, BlogContent>;
 }
 
+export type BlogPost = BlogPostData & (
+  | { cover: string; coverWidth: number; coverHeight: number; coverFit?: "contain" }
+  | { cover?: never; coverWidth?: never; coverHeight?: never; coverFit?: never }
+);
+
 // Every published essay must include every site locale. Type checking prevents
 // silently showing English prose when a reader explicitly chooses another language.
 export const blogPosts: BlogPost[] = [
+  cheapIntelligencePost,
   aiProductivityPost,
   {
     slug: "between-tides-and-twilight",

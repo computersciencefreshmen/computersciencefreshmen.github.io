@@ -17,10 +17,12 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
   const content = post.content[locale];
   const articleLocale = locale === "zh" ? "zh-CN" : locale;
   return (
-    <article className="blog-card">
-      <a className={`blog-card__image${post.coverFit === "contain" ? " blog-card__image--contain" : ""}`} href={`#/blog/${post.slug}`} aria-label={content.title} lang={articleLocale}>
-        <img src={post.cover} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" />
-      </a>
+    <article className={`blog-card${post.cover ? "" : " blog-card--text"}`}>
+      {post.cover && (
+        <a className={`blog-card__image${post.coverFit === "contain" ? " blog-card__image--contain" : ""}`} href={`#/blog/${post.slug}`} aria-label={content.title} lang={articleLocale}>
+          <img src={post.cover} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" />
+        </a>
+      )}
       <div className="blog-card__copy">
         <p className="blog-meta"><span>{content.category}</span><span aria-hidden="true">·</span><time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt, locale)}</time></p>
         <div lang={articleLocale}>
@@ -61,7 +63,7 @@ function ArticleFigure({
   return (
     <figure className={cover ? "blog-article__cover" : undefined}>
       {linkOriginal ? <a href={photo.src} target="_blank" rel="noreferrer">{image}</a> : image}
-      <figcaption>{copy.caption}</figcaption>
+      {copy.caption && <figcaption>{copy.caption}</figcaption>}
     </figure>
   );
 }
@@ -132,13 +134,17 @@ export function Blog({ locale, slug, onChangeLocale }: BlogProps) {
             <span>{translate(locale, "Published")} <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt, locale)}</time></span>
             <span aria-hidden="true">·</span><span>{translate(locale, "2 min read")}</span>
           </div>
-          <p className="blog-article__venue">{content.venue}{post.concertDate && <> <span aria-hidden="true">·</span> <time dateTime={post.concertDate}>{formatBlogDate(post.concertDate, locale)}</time></>}</p>
+          {(content.venue || post.concertDate) && (
+            <p className="blog-article__venue">{content.venue}{post.concertDate && <> <span aria-hidden="true">·</span> <time dateTime={post.concertDate}>{formatBlogDate(post.concertDate, locale)}</time></>}</p>
+          )}
         </header>
-        <ArticleFigure
-          photo={{ src: post.cover, width: post.coverWidth, height: post.coverHeight }}
-          copy={{ alt: content.coverAlt, caption: content.coverCaption }}
-          cover linkOriginal={post.coverFit === "contain"}
-        />
+        {post.cover !== undefined && (
+          <ArticleFigure
+            photo={{ src: post.cover, width: post.coverWidth, height: post.coverHeight }}
+            copy={{ alt: content.coverAlt ?? content.title, caption: content.coverCaption ?? "" }}
+            cover linkOriginal={post.coverFit === "contain"}
+          />
+        )}
         <div className="blog-prose">
           {content.paragraphs.map((paragraph, index) => {
             const inlineFigures = figures.filter(({ photo }) => photo.afterParagraph === index);
@@ -155,7 +161,7 @@ export function Blog({ locale, slug, onChangeLocale }: BlogProps) {
               </Fragment>
             );
           })}
-          <p className="blog-prose__closing">{content.closing}</p>
+          {content.closing && <p className="blog-prose__closing">{content.closing}</p>}
           {endFigures.length > 0 && (
             <div className={`blog-gallery${endFigures.length > 1 ? " blog-gallery--multiple" : ""}`}>
               {endFigures.map(({ photo, copy }) => <ArticleFigure key={photo.src} photo={photo} copy={copy} />)}
@@ -171,6 +177,12 @@ export function Blog({ locale, slug, onChangeLocale }: BlogProps) {
             <p>{translate(locale, post.originalLanguage === "en" ? "Originally written in English." : "Originally written in Chinese.")}</p>
             {post.source && <a className="text-link" href={post.source.url} target="_blank" rel="noreferrer">{post.source.label}<ArrowUpRight size={14} /></a>}
           </div>
+          {post.disclaimer && (
+            <footer className="blog-article__disclaimer">
+              {locale !== "zh" && <p>{post.disclaimer.translationNotes[locale]}</p>}
+              <p lang="en">{post.disclaimer.text}</p>
+            </footer>
+          )}
         </div>
       </article>
     </section>
