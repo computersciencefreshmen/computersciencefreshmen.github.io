@@ -9,11 +9,20 @@ import ru from "./blog-locales/when-intelligence-becomes-cheap/ru.json";
 import es from "./blog-locales/when-intelligence-becomes-cheap/es.json";
 import uk from "./blog-locales/when-intelligence-becomes-cheap/uk.json";
 
+const directory = "/blog/when-intelligence-becomes-cheap";
+
 export const cheapIntelligencePost: BlogPost = {
   slug: "when-intelligence-becomes-cheap",
   author: identity.name,
   publishedAt: "2026-12-04",
-  gallery: [],
+  cover: `${directory}/victoria-harbour-dusk.jpg`,
+  coverWidth: 1706,
+  coverHeight: 1280,
+  gallery: [
+    { src: `${directory}/central-skyline.jpg`, width: 1280, height: 1706, afterParagraph: 0 },
+    { src: `${directory}/ifc-tower.jpg`, width: 1280, height: 1706, afterParagraph: 1 },
+    { src: `${directory}/christmas-street-fair.jpg`, width: 1280, height: 1706, afterParagraph: 2 },
+  ],
   disclaimer: {
     text: "Disclaimer: None of the above is AI-generated; all views and experiences are my own, typos included",
     translationNotes: {

@@ -240,7 +240,7 @@ describe("multilingual blog", () => {
     const latest = within(document.querySelector<HTMLElement>(".home-blog")!);
     expect(latest.getAllByRole("article")).toHaveLength(1);
     expect(latest.getByRole("heading", { level: 2, name: "When Intelligence Becomes Cheap" })).toBeInTheDocument();
-    expect(latest.queryByRole("img")).not.toBeInTheDocument();
+    expect(document.querySelector(".home-blog .blog-card__image img")).toHaveAttribute("src", cheapIntelligencePost.cover);
     expect(latest.queryByRole("heading", { name: englishTitle })).not.toBeInTheDocument();
     const link = latest.getByRole("link", { name: "Read story" });
     expect(link).toHaveAttribute("href", cheapIntelligenceHash);
@@ -249,13 +249,20 @@ describe("multilingual blog", () => {
   it.each(locales)("publishes the December essay in $name with the author's closing disclaimer", ({ code, tag }) => {
     openBlog(`?lang=${code}${cheapIntelligenceHash}`);
     const article = screen.getByRole("article");
-    const { title, paragraphs } = cheapIntelligencePost.content[code];
+    const { title, paragraphs, coverAlt, coverCaption, gallery } = cheapIntelligencePost.content[code];
     expect(article).toHaveAttribute("lang", tag);
     expect(within(article).getByRole("heading", { level: 1 })).toHaveTextContent(title);
     expect(article.querySelector('time[datetime="2026-12-04"]')).toBeInTheDocument();
-    expect(Array.from(article.querySelectorAll(".blog-prose > p"), (paragraph) => paragraph.textContent))
-      .toEqual(paragraphs.map(plainParagraph));
-    expect(within(article).queryByRole("img")).not.toBeInTheDocument();
+    const flow = article.querySelectorAll(".blog-prose > p, .blog-gallery--inline");
+    expect(Array.from(flow, (element) => element.querySelector("img")?.getAttribute("src") ?? element.textContent))
+      .toEqual(paragraphs.flatMap((paragraph, index) => [
+        plainParagraph(paragraph),
+        cheapIntelligencePost.gallery[index].src,
+      ]));
+    expect(within(article).getByRole("img", { name: coverAlt })).toHaveAttribute("src", cheapIntelligencePost.cover);
+    expect(Array.from(article.querySelectorAll("figcaption"), (caption) => caption.textContent))
+      .toEqual([coverCaption, ...gallery.map(({ caption }) => caption)]);
+    for (const { alt } of gallery) expect(within(article).getByRole("img", { name: alt })).toBeInTheDocument();
     const footer = article.querySelector(".blog-article__disclaimer");
     expect(footer?.lastElementChild).toHaveAttribute("lang", "en");
     expect(footer?.lastElementChild?.textContent)
