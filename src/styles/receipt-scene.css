@@ -1,0 +1,81 @@
+.receipt-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 24% -10%, #ff9471, #ed664f 63%, #d74c40);
+}
+.receipt-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .19;
+  mask-image: linear-gradient(140deg, #000, #0001 52%, #000);
+}
+.receipt-deck, .receipt-sheet, .receipt-paper {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.receipt-deck {
+  width: 38%;
+  height: 70.8%;
+  margin: min(5.3%, 13.9cqw - 26px) auto 0;
+}
+.receipt-sheet {
+  filter: drop-shadow(.5cqw 1cqw 1cqw #63231a44) drop-shadow(2cqw 3cqw 3cqw #62231833);
+  transform-origin: 50% 70%;
+}
+.receipt-sheet[data-slot="0"] {
+  z-index: 3;
+  transform: rotate(-4deg);
+}
+.receipt-sheet[data-slot="1"] {
+  z-index: 2;
+  transform: translate(32%, -3%) rotate(16deg) scale(.93);
+}
+.receipt-sheet[data-slot="2"] {
+  z-index: 1;
+  transform: translate(-31%, -3%) rotate(-19deg) scale(.89);
+}
+.receipt-paper {
+  background:
+    linear-gradient(164deg, #fff9 0%, transparent 47%, #7056370c 48%, transparent 51%),
+    linear-gradient(91deg, #f7efdd, #fffdf6 24%, #fcf7eb 68%, #f3ecde 100%);
+  mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) top left / 4% 55% repeat-x,
+        conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom left / 4% 55% repeat-x;
+}
+.receipt-paper svg { display: block; width: 100%; height: 100%; }
+.receipt-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #bc956c35;
+}
+.receipt-sheet[data-slot="0"] .receipt-paper::after { opacity: 0; }
+.receipt-stamp { opacity: .2; }
+.receipt-sheet[data-slot="0"] .receipt-stamp { opacity: .9; }
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-paper::after, .receipt-stamp { transition: opacity .32s; }
+  .receipt-deck {
+    transform: perspective(150cqw) rotateX(calc(var(--py, 0) * -8deg)) rotateY(calc(var(--px, 0) * 12deg));
+    transition: transform .24s ease-out;
+  }
+  .receipt-sheet {
+    transition: transform .59s cubic-bezier(.23, 1, .32, 1.12), z-index .45s;
+  }
+  .receipt-sheet[data-slot="0"] {
+    transform: translate(clamp(-14cqw, var(--drag, 0px), 14cqw), calc(var(--py, 0) * 1cqw)) rotate(calc(-4deg + var(--px, 0) * 4deg));
+  }
+  .receipt-sheet[data-slot="1"] {
+    transform: translate(32%, -3%) rotate(calc(16deg - var(--px, 0) * 4deg)) scale(.93);
+  }
+  .receipt-sheet[data-slot="2"] {
+    transform: translate(-31%, -3%) rotate(calc(-19deg - var(--px, 0) * 4deg)) scale(.89);
+    animation: receipt-flick .6s cubic-bezier(.25, .7, .3, 1);
+  }
+  @keyframes receipt-flick {
+    0%, 100% { translate: 0; rotate: 0deg; }
+    36% { translate: -20cqw -2cqw; rotate: -12deg; }
+  }
+}

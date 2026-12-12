@@ -1,0 +1,49 @@
+.city-scene {
+  position: absolute;
+  inset: 0;
+  --sky: #80d5cc;
+  --water: #41acac;
+  color: #164e55;
+}
+.city-scene[data-city="1"] { --sky: #8dc5ee; --water: #428ba5; color: #143f57; }
+.city-scene[data-city="2"] { --sky: #f4b794; --water: #65a295; color: #294857; }
+.city-name {
+  position: absolute;
+  left: 6.2%;
+  top: 8%;
+  color: #11383a;
+  font-size: 7.55cqw;
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: 1.15;
+  text-align: left;
+}
+.city-name small { display: block; font: 2.78cqw "DM Mono", monospace; letter-spacing: .03em; margin-top: 1.1cqw; white-space: pre; }
+.city-plane { transform: translate(203px, 62px) rotate(-32deg) scale(.8); }
+@media (prefers-reduced-motion: no-preference) {
+  .city-scene stop { transition: stop-color .65s ease; }
+  .city-sky, .city-distant, .city-landmark, .city-glints, .city-boat {
+    transition: transform .45s var(--ease-out);
+    transform: translate(calc(var(--px) * var(--travel) + var(--drag) * .24), calc(var(--py) * 2px));
+    --travel: -8px;
+  }
+  .city-distant { --travel: -4px; }
+  .city-landmark { transform: translateX(calc(var(--px) * 5px + var(--drag) * .62)); }
+  .city-glints { --travel: 8px; }
+  .is-visible .city-glints { animation: shimmer 1.6s ease-in-out alternate 2; }
+  .is-visible .city-boat { animation: cross-river 3.6s var(--ease-out); }
+  @keyframes shimmer { 25%, 75% { opacity: .48; } }
+  @keyframes cross-river { from { translate: -62px; } 45% { translate: -11px -1px; } }
+  .city-boat { transform: translateX(calc(var(--px) * 24px + var(--drag))); }
+  .is-visible .city-name { animation: city-text .55s var(--ease-out); }
+  .is-visible .city-switch { animation: city-rise .7s var(--ease-out); }
+  @supports (offset-path: path("M0 0H1")) {
+    .city-flight .city-plane { transform: scale(.8); offset-path: path("M-5 84Q89 140 203 62"); offset-distance: 100%; }
+  }
+  .is-visible .city-plane { animation: city-flight 1.45s cubic-bezier(.25,.6,.2,1) backwards; }
+  .is-visible .city-flight path:first-child { animation: city-trail 1.5s ease-out; }
+  @keyframes city-flight { from { offset-distance: 0%; } }
+  @keyframes city-trail { from { stroke-dashoffset: 49; opacity: 0; } }
+  @keyframes city-rise { from { transform: translate(30px, 55px); opacity: .3; } }
+  @keyframes city-text { from { opacity: .1; transform: translateY(-8px); } }
+}

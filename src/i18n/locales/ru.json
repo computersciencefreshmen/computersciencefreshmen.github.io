@@ -231,5 +231,18 @@
   "Originally written in English.": "Изначально написано на английском языке.",
   "Originally written in Chinese.": "Изначально написано на китайском языке.",
   "Blog posts": "Статьи блога",
-  "A concert, and what stays with us.": "Концерт и то, что остаётся с нами."
+  "A concert, and what stays with us.": "Концерт и то, что остаётся с нами.",
+  "Next city": "Другой город",
+  "Refine prompt": "Уточнить запрос",
+  "Start over": "Начать заново",
+  "Next receipt": "Следующий чек",
+  "Guangzhou": "Гуанчжоу",
+  "Shanghai": "Шанхай",
+  "Beijing": "Пекин",
+  "Plan a trip to Kyoto.": "Спланируй поездку в Киото.",
+  "Plan 3 days in Kyoto for ¥10,000 a day.": "Составь план на 3 дня в Киото по 10 000 ¥ в день.",
+  "Kyoto, 3 days, ¥10,000/day. Tabulate meals and transit by day.": "Киото, 3 дня по 10 000 ¥. Покажи еду и проезд по дням в таблице.",
+  "Compare Chinese universities, scholarships and cities in one interactive atlas.": "Интерактивный атлас для сравнения вузов, стипендий и городов Китая.",
+  "Refine a rough prompt, save the versions that work and reuse them across AI models.": "Уточняйте запросы, сохраняйте удачные версии и используйте их с разными моделями ИИ.",
+  "I turned 101 pages of receipts into a searchable record of ten days in Japan.": "Я собрал 101 страницу чеков за десять дней в Японии в дневник с поиском."
 }

@@ -85,14 +85,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .home-work { padding: 64px 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
 .section-heading .eyebrow { margin-bottom: 12px; }
-.featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.featured-card { padding: 24px; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
-.featured-card:hover { border-color: var(--muted); transform: translateY(-3px); }
-.featured-card__top { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 14px; min-height: 42px; }
-.project-number { font-family: var(--mono); }
-.featured-card h3 { font-size: 18px; line-height: 28px; font-weight: 600; margin: 12px 0 8px; }
-.featured-card > p { font-size: 16px; line-height: 1.5; margin-bottom: 23px; }
-.featured-card .text-link { margin-top: auto; align-self: flex-start; }
 .home-background { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 64px 0; max-width: 672px; margin-inline: auto; text-align: center; }
 .background-intro h2 { margin-top: 17px; }
 .background-intro > p:not(.eyebrow) { margin-top: 20px; max-width: 100%; }
@@ -239,7 +231,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 main, article, section, .header-controls, .footer-grid > div { min-width: 0; }
 h1, h2, h3, h4, p, li, dd, a { overflow-wrap: anywhere; }
 .home-page .eyebrow { display: none; }
-.home-work .section-heading { justify-content: center; position: relative; margin-bottom: 48px; }
+.home-work .section-heading { justify-content: center; position: relative; margin-bottom: 36px; }
 .home-work .section-heading > .text-link { position: absolute; right: 0; bottom: 0; }
 .project-card__description, .research-entry__bullets, .archive-entry__bullets, .hsbc-contributions p, .education-card li, .experience-heading__aside, .cv-heading__aside, .contact-layout p { font-size: 16px; line-height: 1.625; }
 @media (min-width: 761px) and (max-width: 1279px) {
@@ -260,6 +252,10 @@ h1, h2, h3, h4, p, li, dd, a { overflow-wrap: anywhere; }
   .hsbc-casefile__masthead { grid-template-columns: 100px 1fr; gap: 24px; }
   .experience-heading, .cv-heading, .contact-layout { gap: 40px; }
 }
+@media (max-width: 960px) {
+  .home-work .section-heading { flex-direction: column; align-items: center; gap: 8px; margin-bottom: 24px; text-align: center; }
+  .home-work .section-heading > .text-link { position: static; }
+}
 @media (max-width: 760px) {
   .site-header > .wordmark { font-size: 14px; }
   .site-header .brand-mark { display: none; }
@@ -276,13 +272,8 @@ h1, h2, h3, h4, p, li, dd, a { overflow-wrap: anywhere; }
   .home-about, .home-work, .home-background, .home-contact, .page-section, .section { padding-block: 40px; }
   h2, .home-about h2, .section-heading h2, .home-contact h2, .contact-layout h2 { font-size: 24px; line-height: 32px; letter-spacing: -.025em; }
   .home-about > p:not(.eyebrow), .home-contact > p:not(.eyebrow) { font-size: 16px; line-height: 26px; }
-  .home-work .section-heading { flex-direction: column; align-items: center; gap: 8px; margin-bottom: 32px; text-align: center; }
-  .home-work .section-heading > .text-link { position: static; }
-  .featured-grid, .home-background, .project-grid, .contact-layout, .experience-heading, .cv-heading, .education-grid, .archive-entry-grid, .skills-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-  .featured-grid { gap: 16px; }
-  .featured-card, .project-card, .education-card, .archive-entry, .skill-card { padding: 16px; }
-  .featured-card__top { min-height: auto; }
-  .featured-card h3 { font-size: 16px; line-height: 24px; }
+  .home-background, .project-grid, .contact-layout, .experience-heading, .cv-heading, .education-grid, .archive-entry-grid, .skills-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card, .education-card, .archive-entry, .skill-card { padding: 16px; }
   .footer-grid { gap: 40px; }
   .footer-bottom { flex-wrap: wrap; gap: 16px; }
   .footer-bottom p:nth-child(2) { display: none; }

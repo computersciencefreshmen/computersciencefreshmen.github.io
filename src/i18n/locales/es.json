@@ -231,5 +231,18 @@
   "Originally written in English.": "Escrito originalmente en inglés.",
   "Originally written in Chinese.": "Escrito originalmente en chino.",
   "Blog posts": "Entradas del blog",
-  "A concert, and what stays with us.": "Un concierto y lo que nos queda."
+  "A concert, and what stays with us.": "Un concierto y lo que nos queda.",
+  "Next city": "Ciudad siguiente",
+  "Refine prompt": "Mejorar el prompt",
+  "Start over": "Reiniciar",
+  "Next receipt": "Siguiente recibo",
+  "Guangzhou": "Cantón",
+  "Shanghai": "Shanghái",
+  "Beijing": "Pekín",
+  "Plan a trip to Kyoto.": "Planea un viaje a Kioto.",
+  "Plan 3 days in Kyoto for ¥10,000 a day.": "Planea 3 días en Kioto con 10.000 ¥ al día.",
+  "Kyoto, 3 days, ¥10,000/day. Tabulate meals and transit by day.": "Kioto, 3 días, 10.000 ¥ al día. Haz una tabla diaria de comidas y transporte.",
+  "Compare Chinese universities, scholarships and cities in one interactive atlas.": "Compara universidades, becas y ciudades de China en un atlas interactivo.",
+  "Refine a rough prompt, save the versions that work and reuse them across AI models.": "Mejora tus prompts, guarda las versiones que funcionan y reutilízalas con distintos modelos de IA.",
+  "I turned 101 pages of receipts into a searchable record of ten days in Japan.": "Convertí 101 páginas de recibos en un diario con buscador de mis diez días en Japón."
 }

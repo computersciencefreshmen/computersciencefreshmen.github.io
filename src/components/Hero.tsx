@@ -1,8 +1,9 @@
 import { localize, formatPeriod, localeName } from "../i18n";
 import { education, getPublicCvUrl } from "../data/cv";
-import { copy, identity, projects } from "../data/portfolio";
+import { copy, identity } from "../data/portfolio";
 import type { Locale } from "../types";
 import { ArrowUpRight } from "./Icons";
+import { FeaturedProjects } from "./FeaturedProjects";
 import { LatestWriting } from "./Blog";
 
 export function Hero({ locale }: { locale: Locale }) {
@@ -32,16 +33,7 @@ export function Hero({ locale }: { locale: Locale }) {
           <div><p className="eyebrow">{localize({ en: "IDEAS INTO PRACTICE", zh: "想法，成为作品" }, locale)}</p><h2 id="home-work-title">{localize({ en: "Selected projects", zh: "精选项目" }, locale)}</h2></div>
           <a className="text-link" href="#/work">{localize({ en: "View all projects", zh: "查看全部项目" }, locale)}<ArrowUpRight /></a>
         </div>
-        <div className="featured-grid">
-          {projects.slice(0, 3).map((project) => (
-            <article className="featured-card" key={project.id}>
-              <div className="featured-card__top"><span>{localize(project.eyebrow, locale)}</span><span className="project-number">{project.number}</span></div>
-              <h3>{project.title}</h3>
-              <p>{localize(project.description, locale)}</p>
-              <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${localize({ en: "Visit project", zh: "访问项目" }, locale)}: ${project.title}`}>{localize({ en: "Visit project", zh: "访问项目" }, locale)}<ArrowUpRight /></a>
-            </article>
-          ))}
-        </div>
+        <FeaturedProjects locale={locale} />
       </section>
       <section className="home-background" aria-labelledby="background-title">
         <div className="background-intro">

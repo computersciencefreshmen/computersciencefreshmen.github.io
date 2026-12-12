@@ -1,0 +1,78 @@
+.prompt-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 0, #88b4fe, transparent 58%),
+    radial-gradient(ellipse at 0 84%, #cf89f8, transparent 53%),
+    linear-gradient(152deg, #34246e 2%, #7760e3 54%, #342285);
+}
+.prompt-waves { position: absolute; inset: 0; opacity: .53; }
+.prompt-window {
+  position: absolute;
+  width: 72%;
+  height: 54%;
+  top: 17%;
+  left: 14%;
+  transform: rotate(-3deg);
+}
+.prompt-window::before, .prompt-window::after, .prompt-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 4cqw;
+  border: 1px solid #ffffff6b;
+  box-shadow: 0 2.4cqw 6cqw -1cqw #1a0b4c55, inset 0 1px 1px #fff3;
+}
+.prompt-window::before, .prompt-window::after {
+  content: "";
+  background: linear-gradient(155deg, #eee3ffab, #afb8ff2b);
+  transform: translateY(-13%) scale(.86);
+}
+.prompt-window::after { transform: translateY(-7%) scale(.935); }
+.prompt-page {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: white;
+  padding: 4.5cqw 5cqw;
+  background:
+    radial-gradient(circle at 90% 0, #8870cb55, transparent 70%),
+    linear-gradient(125deg, #282344f7, #181233fa);
+  box-shadow: 0 4cqw 8cqw -1.5cqw #1708469e, inset 0 1px 2px #fff2;
+}
+.prompt-heading { display: flex; gap: 1.8cqw; align-items: center; font-size: 3.55cqw; font-weight: 550; color: #f7f4ff; letter-spacing: -.02em; }
+.prompt-heading svg { color: #d3baff; width: 6.4cqw; height: 6.4cqw; }
+.prompt-heading span { margin-left: auto; font: 3.2cqw "DM Mono", monospace; color: #d0c7ee; }
+.prompt-text {
+  display: block;
+  font-weight: 450;
+  text-wrap: balance;
+  font-size: 4.5cqw;
+  line-height: 1.36;
+  letter-spacing: -.018em;
+  margin-block: auto;
+  padding-top: 1.5cqw;
+}
+.prompt-text[data-version="3"] { font-size: 3.9cqw; }
+.prompt-text i { display: inline-block; height: 1em; vertical-align: -.14em; width: .53cqw; background: #bb9aff; margin-left: .6cqw; }
+@media (prefers-reduced-motion: no-preference) {
+  .prompt-window {
+    transform: perspective(150cqw) translateX(var(--drag)) rotateX(calc(var(--py) * -10deg)) rotateY(calc(var(--px) * 14deg)) rotate(calc(-3deg + var(--px) * 3deg));
+    transition: transform .36s var(--ease-out);
+  }
+  .prompt-waves {
+    transform: scale(1.18) translate(calc(var(--px) * -4%), calc(var(--py) * -6%));
+    transition: transform .65s var(--ease-out);
+  }
+  .prompt-window::before, .prompt-window::after { transition: transform .55s var(--ease-out); }
+  .project-preview:is(:hover,:focus-visible) .prompt-window::before { transform: translateY(-19%) scale(.86) rotate(4deg); }
+  .project-preview:is(:hover,:focus-visible) .prompt-window::after { transform: translateY(-10%) scale(.93) rotate(-2deg); }
+  .is-visible .prompt-waves g { animation: prompt-flow 1.4s ease-out; }
+  .is-visible .prompt-text > span { animation: type-prompt .28s ease-out backwards; }
+  .is-visible .prompt-text i { animation: prompt-blink .8s steps(2,jump-none) 4; }
+  .is-visible .prompt-page { animation: prompt-slide .78s var(--ease-out) backwards; }
+  @keyframes prompt-flow { from { transform: translateY(-3cqw); opacity: 0; } }
+  @keyframes type-prompt { from { opacity: 0; } 45% { color: #d3baff; } }
+  @keyframes prompt-blink { 50% { opacity: .08; } }
+  @keyframes prompt-slide { from { transform: translateY(-10%) scale(.86); opacity: .45; } }
+}
