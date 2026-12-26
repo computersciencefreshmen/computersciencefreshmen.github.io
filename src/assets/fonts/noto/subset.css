@@ -13,8 +13,26 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
+  src: url("./noto-sans-sc-30-wght-normal.woff2") format("woff2");
+  unicode-range: U+9418;
+}
+
+@font-face {
+  font-family: "Noto Sans SC Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
   src: url("./noto-sans-sc-31-wght-normal.woff2") format("woff2");
   unicode-range: U+91BA;
+}
+
+@font-face {
+  font-family: "Noto Sans SC Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./noto-sans-sc-54-wght-normal.woff2") format("woff2");
+  unicode-range: U+74B0;
 }
 
 @font-face {
@@ -77,7 +95,7 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("./noto-sans-sc-103-wght-normal.woff2") format("woff2");
-  unicode-range: U+4FEF,U+62F1,U+655E,U+66AE,U+7076,U+79E9;
+  unicode-range: U+4FEF,U+62F1,U+655E,U+66AE,U+7063,U+7076,U+79E9;
 }
 
 @font-face {

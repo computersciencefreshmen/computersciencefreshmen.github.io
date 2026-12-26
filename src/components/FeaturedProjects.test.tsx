@@ -24,6 +24,30 @@ describe("Selected projects", () => {
     }
   });
 
+  it("keeps the MTR signs, route and accessible stop in sync", () => {
+    const view = render(<FeaturedProjects locale="en" />);
+    const card = screen.getByRole("button", { name: "Next stop" });
+    const badge = card.querySelector(".transit-sign use")?.getAttribute("href");
+    expect(badge).toBeTruthy();
+    expect(card.querySelector(".transit-train use")).toHaveAttribute("href", badge);
+
+    for (const [code, name, english] of [
+      ["CEN", "中環", "Central"],
+      ["ADM", "金鐘", "Admiralty"],
+      ["WAC", "灣仔", "Wan Chai"],
+    ]) {
+      expect(card.querySelector(".transit-station")).toHaveTextContent(name + english);
+      expect(card.querySelector('.transit-stop[data-current="true"]')).toHaveTextContent(code);
+      expect(card).toHaveAccessibleDescription(new RegExp(english));
+      fireEvent.click(card);
+    }
+
+    view.rerender(<FeaturedProjects locale="zh" />);
+    expect(card).toHaveAccessibleName("下一站");
+    expect(card).toHaveAccessibleDescription("1 / 3 · 中环");
+    expect(card.querySelector(".transit-station")).toHaveTextContent("中環Central");
+  });
+
   it("keeps the current revision when the visitor switches language and can start over", () => {
     const view = render(<FeaturedProjects locale="en" />);
     const prompt = screen.getByRole("button", { name: "Refine prompt" });
