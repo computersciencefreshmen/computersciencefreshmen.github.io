@@ -6,12 +6,12 @@ export interface LocalizedText {
 }
 
 export interface Project {
-  id: string;
-  number: string;
+  id: "study-in-china" | "noteprompt" | "japan-receipt-journal" | "mtr-live" | "anatoflow"
+    | "uncalque" | "international-chinese-platform" | "youtube-sentiment";
   title: string;
   eyebrow: LocalizedText;
   description: LocalizedText;
-  impact: LocalizedText;
+  impact?: LocalizedText;
   technologies: string[];
   repositoryUrl: string;
   liveUrl?: string;

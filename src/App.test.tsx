@@ -2,7 +2,7 @@ import { chooseLanguage } from "./test/language";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
-import { projects } from "./data/portfolio";
+import { featuredProjects, projects } from "./data/portfolio";
 
 function openPage(hash: string) {
   window.history.replaceState(null, "", hash);
@@ -18,7 +18,7 @@ function expectProjectTitles(expected: typeof projects) {
 }
 
 describe("portfolio navigation", () => {
-  it("introduces the owner and three featured projects on the homepage", () => {
+  it("introduces the owner and six featured projects on the homepage", () => {
     render(<App />);
     const homeLink = screen.getByRole("link", { name: "Henry Yang — home" });
     const brandMark = homeLink.querySelector("img.brand-mark");
@@ -30,7 +30,11 @@ describe("portfolio navigation", () => {
     expect(document.querySelectorAll('img[src="/hy-mark-v2.svg"]')).toHaveLength(2);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Henry Yang");
     expect(screen.getByRole("img", { name: "Portrait of Henry Yang" })).toHaveAttribute("src", "/profile.png");
-    expectProjectTitles(projects.slice(0, 3));
+    expect(featuredProjects).toHaveLength(6);
+    expectProjectTitles(featuredProjects);
+    expect(document.querySelector(".featured-card h3")).toHaveTextContent("StudyInChina");
+    expect(screen.getByRole("heading", { name: "My background" })).toBeInTheDocument();
+    expect(screen.getByText("From software engineering in Guangzhou to AI ethics at the University of Hong Kong.")).toBeInTheDocument();
     expect(within(screen.getByRole("navigation")).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   });
 
@@ -38,7 +42,8 @@ describe("portfolio navigation", () => {
     openPage("#/work");
     expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
     expectProjectTitles(projects);
-    expect(screen.getByRole("status")).toHaveTextContent("5 projects");
+    expect(document.querySelector(".project-card h2")).toHaveTextContent("MTR Live");
+    expect(screen.getByRole("status")).toHaveTextContent("8 projects");
     expect(within(screen.getByRole("navigation")).getByRole("link", { name: "Selected work" })).toHaveAttribute("aria-current", "page");
   });
 
@@ -152,7 +157,7 @@ describe("project discovery", () => {
     openPage("#/work");
     const search = screen.getByRole("searchbox", { name: "Search projects" });
     fireEvent.click(screen.getByRole("button", { name: /^Products/ }));
-    expect(screen.getByRole("status")).toHaveTextContent("4 projects");
+    expect(screen.getByRole("status")).toHaveTextContent("7 projects");
     expect(screen.queryByRole("heading", { name: "YouTube Sentiment Analysis" })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /^Research/ }));
@@ -177,7 +182,7 @@ describe("project discovery", () => {
     expect(screen.getByRole("status")).toHaveTextContent("1 个项目");
     expect(screen.getByRole("heading", { name: "Japan Receipt Journal" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "清除筛选" }));
-    expect(screen.getByRole("status")).toHaveTextContent("5 个项目");
+    expect(screen.getByRole("status")).toHaveTextContent("8 个项目");
   });
 });
 

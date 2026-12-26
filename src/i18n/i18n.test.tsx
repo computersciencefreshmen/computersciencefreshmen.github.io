@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { education, hsbcExperience, research, cvProjects, xinAnExperience, achievements, getPublicCvUrl } from "../data/cv";
-import { copy, projects } from "../data/portfolio";
+import { copy, featuredProjects, projects } from "../data/portfolio";
 import { dictionaries, formatPeriod, locales, normalizeLocale, translate } from ".";
 import source from "./source.json";
 
@@ -85,7 +85,7 @@ describe("multilingual navigation", () => {
   it("matches translated project descriptions, including unaccented search", () => {
     window.history.replaceState(null, "", "?lang=fr#/work");
     render(<App />);
-    const term = translate("fr", projects[0].eyebrow.en).split(" · ")[0].normalize("NFKD").replace(/\p{M}/gu, "");
+    const term = translate("fr", featuredProjects[0].eyebrow.en).split(" · ")[0].normalize("NFKD").replace(/\p{M}/gu, "");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: term } });
     expect(screen.getByRole("heading", { name: "StudyInChina" })).toBeInTheDocument();
     expect(document.querySelectorAll(".project-card").length).toBeLessThan(projects.length);

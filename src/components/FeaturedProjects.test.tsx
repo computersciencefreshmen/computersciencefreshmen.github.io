@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { projects } from "../data/portfolio";
+import { featuredProjects, projects } from "../data/portfolio";
 import { dictionaries, locales, translate } from "../i18n";
 import { FeaturedProjects } from "./FeaturedProjects";
+import { ProjectGrid } from "./ProjectGrid";
 
 describe("Selected projects", () => {
   it("cycles each preview independently and keeps live and source links separate", () => {
@@ -16,7 +17,7 @@ describe("Selected projects", () => {
     expect(receipt).toHaveAccessibleDescription(/Sapporo Kani-ya.*¥9,944/);
     fireEvent.keyDown(receipt, { key: "ArrowRight" });
     expect(receipt).toHaveAccessibleDescription(/1 \/ 3 · Blue Bottle Coffee/);
-    for (const project of projects.slice(0, 3)) {
+    for (const project of featuredProjects) {
       const card = within(screen.getByRole("article", { name: project.title }));
       expect(card.getByRole("link", { name: /Visit project/ })).toHaveAttribute("href", project.liveUrl);
       expect(card.getByRole("link", { name: /Source code/ })).toHaveAttribute("href", project.repositoryUrl);
@@ -37,15 +38,31 @@ describe("Selected projects", () => {
     expect(prompt).toHaveAccessibleDescription(/1 \/ 3/);
   });
 
+  it("gives every project a working preview, including the source-only research project", () => {
+    render(<ProjectGrid locale="en" />);
+    for (const project of projects) {
+      const card = within(screen.getByRole("article", { name: project.title }));
+      const button = card.getByRole("button");
+      expect(button).toHaveAccessibleDescription(/^1 \/ 3/);
+      fireEvent.click(button);
+      expect(button).toHaveAccessibleDescription(/^2 \/ 3/);
+      fireEvent.keyDown(button, { key: "ArrowRight" });
+      expect(button).toHaveAccessibleDescription(/^3 \/ 3/);
+      fireEvent.click(button);
+      expect(button).toHaveAccessibleDescription(/^1 \/ 3/);
+      expect(card.getAllByRole("link")).toHaveLength(project.liveUrl ? 2 : 1);
+    }
+  });
+
   it("has localized descriptions and controls throughout each preview", () => {
     for (const { code } of locales) {
       if (code === "en") continue;
-      const view = render(<FeaturedProjects locale={code} />);
+      const view = render(<ProjectGrid locale={code} />);
       const strings = new Set(Object.values(dictionaries[code]));
-      for (const summary of view.container.querySelectorAll("p")) {
+      for (const summary of view.container.querySelectorAll(".project-card p")) {
         expect(strings.has(summary.textContent)).toBe(true);
       }
-      for (const project of projects.slice(0, 3)) {
+      for (const project of projects) {
         const card = within(screen.getByRole("article", { name: project.title }));
         const button = card.getByRole("button");
         for (let i = 0; i < 3; i++) {

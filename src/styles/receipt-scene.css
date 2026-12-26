@@ -72,6 +72,8 @@
   }
   .receipt-sheet[data-slot="2"] {
     transform: translate(-31%, -3%) rotate(calc(-19deg - var(--px, 0) * 4deg)) scale(.89);
+  }
+  .is-visible .receipt-sheet[data-slot="2"] {
     animation: receipt-flick .6s cubic-bezier(.25, .7, .3, 1);
   }
   @keyframes receipt-flick {

@@ -1,13 +1,17 @@
-import { useId, useRef, useState, type PointerEvent } from "react";
-import { projects } from "../data/portfolio";
+import { useId, useRef, useState, type ComponentType, type PointerEvent } from "react";
+import { featuredProjects } from "../data/portfolio";
 import { receipts } from "../data/receipts";
-import { translate } from "../i18n";
-import type { Locale } from "../types";
+import { localize, translate } from "../i18n";
+import type { Locale, Project } from "../types";
 import { ArrowUpRight } from "./Icons";
 import { Reveal } from "./Reveal";
 import { CityScene } from "./CityScene";
 import { PromptScene } from "./PromptScene";
 import { ReceiptScene } from "./ReceiptScene";
+import { TransitScene } from "./TransitScene";
+import { AnatomyScene } from "./AnatomyScene";
+import { ChineseScene, UncalqueScene } from "./LanguageScenes";
+import { SentimentScene } from "./SentimentScene";
 import "../styles/featured-projects.css";
 
 const cities = ["Guangzhou", "Shanghai", "Beijing"];
@@ -16,7 +20,15 @@ const prompts = [
   "Plan 3 days in Kyoto for ¥10,000 a day.",
   "Kyoto, 3 days, ¥10,000/day. Tabulate meals and transit by day.",
 ];
-const previews = {
+
+type PreviewSpec = {
+  summary?: string;
+  action: string;
+  steps: string[];
+  Scene: ComponentType<{ index: number; text: string }>;
+};
+
+const previews: Record<Project["id"], PreviewSpec> = {
   "study-in-china": {
     summary: "Compare Chinese universities, scholarships and cities in one interactive atlas.",
     action: "Next city",
@@ -35,12 +47,36 @@ const previews = {
     steps: receipts.map(({ name, date, time, price }) => [name, date, time, price].join(" · ")),
     Scene: ReceiptScene,
   },
+  "mtr-live": {
+    action: "Next stop",
+    steps: ["Central", "Admiralty", "Wan Chai"],
+    Scene: TransitScene,
+  },
+  anatoflow: {
+    action: "Move arm",
+    steps: ["Extension", "Mid flexion", "Deep flexion"],
+    Scene: AnatomyScene,
+  },
+  uncalque: {
+    action: "Next phrase",
+    steps: ["Hold a meeting.", "Give feedback.", "Friday works for me."],
+    Scene: UncalqueScene,
+  },
+  "international-chinese-platform": {
+    action: "Next character",
+    steps: ["Mountain", "Water", "Moon"],
+    Scene: ChineseScene,
+  },
+  "youtube-sentiment": {
+    action: "Change mood",
+    steps: ["Positive", "Neutral", "Negative"],
+    Scene: SentimentScene,
+  },
 };
 
-type PreviewId = keyof typeof previews;
 type Gesture = { id: number; x: number; y: number };
 
-function Preview({ id, locale }: { id: PreviewId; locale: Locale }) {
+function Preview({ id, locale }: { id: Project["id"]; locale: Locale }) {
   const { steps, Scene, action } = previews[id];
   const [index, setIndex] = useState(0);
   const [reducedMotion] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)"));
@@ -133,32 +169,51 @@ function Preview({ id, locale }: { id: PreviewId; locale: Locale }) {
   );
 }
 
-export function FeaturedProjects({ locale }: { locale: Locale }) {
-  const visit = translate(locale, "Visit project");
+interface ProjectCardProps {
+  project: Project;
+  locale: Locale;
+  featured?: boolean;
+}
+
+export function ProjectCard({ project, locale, featured = false }: ProjectCardProps) {
+  const { id, title, liveUrl, repositoryUrl } = project;
+  const Heading = featured ? "h3" : "h2";
+  const visit = translate(locale, featured ? "Visit project" : "Live site");
   const source = translate(locale, "Source code");
+  const summary = featured && previews[id].summary;
+
+  return (
+    <Reveal className="featured-item" rootMargin="0px 0px 80px">
+      <article className={featured ? "featured-card" : "featured-card project-card"} aria-labelledby={`project-${id}`}>
+        <Preview id={id} locale={locale} />
+        <Heading id={`project-${id}`}>{title}</Heading>
+        <p>{summary ? translate(locale, summary) : localize(project.description, locale)}</p>
+        {!featured && (
+          <ul className="tag-list" aria-label={translate(locale, "Technologies and areas")}>
+            {project.technologies.map(technology => <li key={technology}>{translate(locale, technology)}</li>)}
+          </ul>
+        )}
+        <div className="featured-links">
+          {liveUrl && (
+            <a className="text-link" href={liveUrl} target="_blank" rel="noreferrer" aria-label={`${visit}: ${title}`}>
+              {visit}<ArrowUpRight />
+            </a>
+          )}
+          <a className="text-link" href={repositoryUrl} target="_blank" rel="noreferrer" aria-label={`${source}: ${title}`}>
+            {source}<ArrowUpRight />
+          </a>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+export function FeaturedProjects({ locale }: { locale: Locale }) {
   return (
     <div className="featured-grid">
-      {projects.map(project => {
-        if (!Object.hasOwn(previews, project.id)) return null;
-        const id = project.id as PreviewId;
-        return (
-          <Reveal key={id} className="featured-item" rootMargin="0px 0px 80px">
-            <article className="featured-card" aria-labelledby={`featured-${id}`}>
-              <Preview id={id} locale={locale} />
-              <h3 id={`featured-${id}`}>{project.title}</h3>
-              <p>{translate(locale, previews[id].summary)}</p>
-              <div className="featured-links">
-                <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${visit}: ${project.title}`}>
-                  {visit}<ArrowUpRight />
-                </a>
-                <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`${source}: ${project.title}`}>
-                  {source}<ArrowUpRight />
-                </a>
-              </div>
-            </article>
-          </Reveal>
-        );
-      })}
+      {featuredProjects.map(project => (
+        <ProjectCard key={project.id} project={project} locale={locale} featured />
+      ))}
     </div>
   );
 }

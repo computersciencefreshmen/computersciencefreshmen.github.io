@@ -1,0 +1,52 @@
+.mood-scene {
+  --mood-light: #ffea4d;
+  --mood-shadow: #ff992a;
+  --mood-rim: #ff7514;
+  --mood-accent: #fb4661;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 0%, #ffba89, #ff5571 47%, #ab1155 100%);
+  color: white;
+}
+.mood-scene[data-mood="1"] {
+  --mood-light: #d4fffb;
+  --mood-shadow: #85ddeb;
+  --mood-rim: #47abf0;
+  --mood-accent: #5881e9;
+  background: radial-gradient(ellipse at 40% 0%, #bbcfff, #6273e4 50%, #281784);
+}
+.mood-scene[data-mood="2"] {
+  --mood-light: #fbb5b0;
+  --mood-shadow: #fd6465;
+  --mood-rim: #e72957;
+  --mood-accent: #b0479d;
+  background: radial-gradient(ellipse at 40% 0%, #ff8baa, #9a347e 52%, #360e47);
+}
+.mood-comments {
+  filter: drop-shadow(0 6px 8px #440c551f);
+  transform: translate(calc(var(--px) * -5px), calc(var(--py) * -4px));
+  transition: transform .45s var(--ease-out);
+}
+.mood-orb {
+  transform: translate(calc(var(--px) * 6px + var(--drag)), calc(var(--py) * 3px));
+  filter: drop-shadow(0 9px 10px #51052d44);
+  transition: transform .38s var(--ease-out);
+}
+.mood-label {
+  position: absolute;
+  inset: 64% 0 auto;
+  font-size: 5.2cqw;
+  font-weight: 650;
+  text-shadow: 0 1px 5px #440c5533;
+  letter-spacing: -.025em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .mood-features { animation: mood-pop .48s var(--ease-out); }
+  .is-visible .mood-label { animation: mood-rise .42s var(--ease-out); }
+  @keyframes mood-pop {
+    0% { transform: translateY(6px) scale(.85, .18); }
+    50% { transform: scale(.96, 1.12); }
+  }
+  @keyframes mood-rise { from { opacity: 0; transform: translateY(5px); } }
+}

@@ -182,10 +182,9 @@ export const copy = {
   },
 } as const;
 
-export const projects: Project[] = [
+const highlights: Project[] = [
   {
     id: "study-in-china",
-    number: "01",
     title: "StudyInChina",
     eyebrow: {
       en: "International education · Product",
@@ -206,7 +205,6 @@ export const projects: Project[] = [
   },
   {
     id: "noteprompt",
-    number: "02",
     title: "NotePrompt",
     eyebrow: {
       en: "AI workflow · Knowledge system",
@@ -227,7 +225,6 @@ export const projects: Project[] = [
   },
   {
     id: "japan-receipt-journal",
-    number: "03",
     title: "Japan Receipt Journal",
     eyebrow: {
       en: "Data storytelling · Travel",
@@ -247,9 +244,66 @@ export const projects: Project[] = [
     liveUrl: "https://japan-receipt-journal.vercel.app/en",
     tone: "rose",
   },
+];
+
+const latestProjects: Project[] = [
+  {
+    id: "mtr-live",
+    title: "MTR Live",
+    eyebrow: {
+      en: "Public transport · Hong Kong",
+      zh: "公共交通 · 香港",
+    },
+    description: {
+      en: "Check the next train at a Hong Kong MTR station, with its platform, destination and time to arrival.",
+      zh: "查看港铁下一班列车还有多久到站、在哪个月台上车，以及列车开往哪里。",
+    },
+    technologies: ["Next.js", "TypeScript", "MTR Next Train API"],
+    repositoryUrl: "https://github.com/computersciencefreshmen/mtr-live",
+    liveUrl: "https://mtr-live-rosy.vercel.app/",
+    tone: "blue",
+  },
+  {
+    id: "anatoflow",
+    title: "AnatoFlow",
+    eyebrow: {
+      en: "Anatomy · Interactive atlas",
+      zh: "解剖学 · 交互图谱",
+    },
+    description: {
+      en: "Move a joint and watch the muscles work. Peel back layers to see how each movement happens.",
+      zh: "拖动关节，观察肌肉如何发力。逐层查看身体结构，了解每个动作是怎样完成的。",
+    },
+    technologies: ["React", "TypeScript", "SVG"],
+    repositoryUrl: "https://github.com/computersciencefreshmen/kineatlas",
+    liveUrl: "https://anatoflow.com/",
+    tone: "mint",
+  },
+  {
+    id: "uncalque",
+    title: "Uncalque",
+    eyebrow: {
+      en: "Language learning · English",
+      zh: "语言学习 · 英语",
+    },
+    description: {
+      en: "Spot literal translations from Chinese, try a more natural English phrase and get instant feedback.",
+      zh: "找出英文里的中文直译痕迹，试着换一种地道的说法，马上获得反馈。",
+    },
+    technologies: ["Next.js", "React", "TypeScript"],
+    repositoryUrl: "https://github.com/computersciencefreshmen/uncalque",
+    liveUrl: "https://uncalque.vercel.app/",
+    tone: "amber",
+  },
+];
+
+export const featuredProjects = [...highlights, ...latestProjects];
+
+export const projects: Project[] = [
+  ...latestProjects,
+  ...highlights,
   {
     id: "international-chinese-platform",
-    number: "04",
     title: "International Chinese Platform",
     eyebrow: {
       en: "Cross-cultural learning · Platform",
@@ -271,7 +325,6 @@ export const projects: Project[] = [
   },
   {
     id: "youtube-sentiment",
-    number: "05",
     title: "YouTube Sentiment Analysis",
     eyebrow: {
       en: "NLP · Applied research",

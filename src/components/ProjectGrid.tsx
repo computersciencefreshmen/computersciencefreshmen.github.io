@@ -2,7 +2,7 @@ import { localize, translate, locales, projectCount } from "../i18n";
 import { useState } from "react";
 import { projects } from "../data/portfolio";
 import type { Locale } from "../types";
-import { ArrowUpRight } from "./Icons";
+import { ProjectCard } from "./FeaturedProjects";
 
 interface ProjectGridProps {
   locale: Locale;
@@ -13,8 +13,6 @@ type ProjectFilter = "all" | "products" | "research";
 export function ProjectGrid({ locale }: ProjectGridProps) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ProjectFilter>("all");
-  const liveLabel = localize({ en: "Live site", zh: "访问网站" }, locale);
-  const sourceLabel = localize({ en: "Source code", zh: "查看源码" }, locale);
   const normalizedQuery = query.trim().normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
   const searchedProjects = projects.filter((project) =>
     [
@@ -49,14 +47,16 @@ export function ProjectGrid({ locale }: ProjectGridProps) {
   return (
     <section id="work" className="page-section project-page" aria-labelledby="work-title">
       <header className="page-heading">
-        <p className="section-kicker">{localize({ en: "Ideas, put into practice.", zh: "想法，成为现实。" }, locale)}</p>
         <h1 id="work-title">{localize({ en: "Projects", zh: "精选项目" }, locale)}</h1>
-        <p>{localize({ en: "Products and experiments shaped by real questions in education, AI, data, and cross-cultural exchange.", zh: "围绕真实问题构建的产品与实验，涵盖教育、AI、数据与跨文化交流。" }, locale)}</p>
+        <p>{localize({ en: "Click or swipe a preview to try it.", zh: "点击或左右滑动卡片，体验项目演示。" }, locale)}</p>
       </header>
 
       <div className="project-controls">
         <div className="project-search">
           <label htmlFor="project-search">{localize({ en: "Search projects", zh: "搜索项目" }, locale)}</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+          </svg>
           <input
             id="project-search"
             type="search"
@@ -92,29 +92,9 @@ export function ProjectGrid({ locale }: ProjectGridProps) {
         )}
       </div>
 
-      <div id="project-results" className="project-grid">
+      <div id="project-results" className="featured-grid">
         {visibleProjects.map((project) => (
-          <article className="project-card" key={project.id}>
-            <div className="project-card__meta">
-              <span>{project.number}</span>
-              <span>{localize(project.eyebrow, locale)}</span>
-            </div>
-            <h2>{project.title}</h2>
-            <p className="project-card__description">{localize(project.description, locale)}</p>
-            <ul className="tag-list" aria-label={localize({ en: "Technologies and areas", zh: "技术与领域" }, locale)}>
-              {project.technologies.map((technology) => <li key={translate(locale, technology)}>{translate(locale, technology)}</li>)}
-            </ul>
-            <div className="project-card__links">
-              {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`${liveLabel}: ${project.title}`}>
-                  {liveLabel}<ArrowUpRight />
-                </a>
-              )}
-              <a href={project.repositoryUrl} target="_blank" rel="noreferrer" aria-label={`${sourceLabel}: ${project.title}`}>
-                {sourceLabel}<ArrowUpRight />
-              </a>
-            </div>
-          </article>
+          <ProjectCard key={project.id} project={project} locale={locale} />
         ))}
         {visibleProjects.length === 0 && (
           <div className="project-empty">

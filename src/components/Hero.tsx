@@ -38,8 +38,8 @@ export function Hero({ locale }: { locale: Locale }) {
       <section className="home-background" aria-labelledby="background-title">
         <div className="background-intro">
           <p className="eyebrow">{localize({ en: "LEARNING & PRACTICE", zh: "学习与实践" }, locale)}</p>
-          <h2 id="background-title">{localize({ en: "A little background.", zh: "一路走来" }, locale)}</h2>
-          <p>{localize({ en: "An engineering foundation, shaped by questions that reach beyond engineering.", zh: "软件工程提供方法，跨学科学习拓宽问题的边界。" }, locale)}</p>
+          <h2 id="background-title">{localize({ en: "My background", zh: "我的经历" }, locale)}</h2>
+          <p>{localize({ en: "From software engineering in Guangzhou to AI ethics at the University of Hong Kong.", zh: "我在广州学软件工程，现在在香港大学学习人工智能、伦理与社会。" }, locale)}</p>
           <a className="text-link" href={getPublicCvUrl(locale)} download>{localize({ en: "Download public CV", zh: "下载公开版 CV" }, locale)} <small>(PDF · {localeName(locale)})</small><ArrowUpRight /></a>
         </div>
         <div className="background-timeline">

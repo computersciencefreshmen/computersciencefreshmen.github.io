@@ -1,0 +1,100 @@
+.anatomy-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background:
+    radial-gradient(ellipse at 72% 40%, #346055 0%, #1b3a35 35%, transparent 70%),
+    radial-gradient(ellipse at 12% 5%, #263a37, transparent 65%),
+    #101e20;
+  color: #f2debd;
+}
+
+.anatomy-scene::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 72%, #0b181bc2 100%);
+  box-shadow: inset 0 0 30px #101b204b;
+  content: "";
+}
+
+.anatomy-plate {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+
+.anatomy-artwork {
+  filter: drop-shadow(0 5px 9px #041717ab);
+}
+
+.anatomy-forearm,
+.anatomy-angle-marker {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: rotate(var(--forearm-angle));
+}
+
+.anatomy-biceps {
+  transform-box: view-box;
+  transform-origin: -66px -22px;
+  transform: translateY(var(--belly-lift)) scale(var(--belly-length), var(--belly-depth));
+}
+
+.anatomy-gauge-progress {
+  stroke-dasharray: var(--flexion) 115;
+  stroke-linecap: butt;
+}
+
+.anatomy-readout {
+  position: absolute;
+  z-index: 1;
+  inset: 8.5% auto auto 6.5%;
+  display: grid;
+  gap: 1cqw;
+  width: 34%;
+  text-align: start;
+}
+
+.anatomy-pose-name {
+  color: #e4dcc4;
+  font-size: max(11px, 3.6cqw);
+  font-weight: 550;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.anatomy-pose-angle {
+  color: #f7d6a8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9cqw;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anatomy-grid-layer {
+    transform: translate(calc(var(--px, 0) * -5px - var(--drag, 0px) * .1), calc(var(--py, 0) * -3px));
+    transition: transform .62s var(--ease-out, ease-out);
+  }
+
+  .anatomy-parallax {
+    transform: translate(calc(var(--px, 0) * 6px + var(--drag, 0px) * .26), calc(var(--py, 0) * 4px));
+    transition: transform .34s var(--ease-out, ease-out);
+  }
+
+  .anatomy-forearm,
+  .anatomy-biceps,
+  .anatomy-angle-marker { transition: transform .64s var(--ease-out, ease-out); }
+
+  .anatomy-gauge-progress { transition: stroke-dasharray .64s var(--ease-out, ease-out); }
+
+  .is-visible .anatomy-pose-name { animation: anatomy-pose-label .35s var(--ease-out, ease-out) both; }
+
+  @keyframes anatomy-pose-label {
+    from { opacity: .32; transform: translateY(3px); }
+  }
+}
