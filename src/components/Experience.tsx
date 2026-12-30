@@ -120,6 +120,7 @@ export function Experience({ locale }: ExperienceProps) {
               alt={localize({ en: "HSBC", zh: "汇丰银行 HSBC" }, locale)}
               width="500"
               height="500"
+              decoding="async"
             />
           </div>
 
@@ -175,7 +176,7 @@ export function Experience({ locale }: ExperienceProps) {
             <p>{content.toolkitLabel}</p>
             <ul aria-label={content.toolkitLabel}>
               {hsbcExperience.technologies?.map((technology) => (
-                <li key={translate(locale, technology)}>{translate(locale, technology)}</li>
+                <li key={technology}>{translate(locale, technology)}</li>
               ))}
             </ul>
           </div>

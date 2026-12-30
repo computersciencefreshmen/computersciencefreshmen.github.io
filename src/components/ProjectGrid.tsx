@@ -1,5 +1,5 @@
 import { localize, translate, locales, projectCount } from "../i18n";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { projects } from "../data/portfolio";
 import type { Locale } from "../types";
 import { ProjectCard } from "./FeaturedProjects";
@@ -14,22 +14,28 @@ export function ProjectGrid({ locale }: ProjectGridProps) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ProjectFilter>("all");
   const normalizedQuery = query.trim().normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale);
-  const searchedProjects = projects.filter((project) =>
-    [
-      project.title,
-      ...locales.map(({ code }) => localize(project.description, code)),
-      ...locales.map(({ code }) => localize(project.eyebrow, code)),
-      project.description.en,
-      project.description.zh,
-      project.eyebrow.en,
-      project.eyebrow.zh,
-      ...project.technologies,
-      ...locales.flatMap(({ code }) => project.technologies.map(technology => translate(code, technology))),
-    ]
-      .join(" ")
-      .normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase(locale)
-      .includes(normalizedQuery),
+  const searchIndex = useMemo(
+    () =>
+      projects.map((project) => ({
+        project,
+        text: [
+          project.title,
+          ...locales.map(({ code }) => localize(project.description, code)),
+          ...locales.map(({ code }) => localize(project.eyebrow, code)),
+          ...locales.flatMap(({ code }) =>
+            project.technologies.map((technology) => translate(code, technology)),
+          ),
+        ]
+          .join(" ")
+          .normalize("NFKD")
+          .replace(/\p{M}/gu, "")
+          .toLocaleLowerCase(locale),
+      })),
+    [locale],
   );
+  const searchedProjects = searchIndex
+    .filter(({ text }) => text.includes(normalizedQuery))
+    .map(({ project }) => project);
   const matchesFilter = (project: (typeof projects)[number], value: ProjectFilter) =>
     value === "all" || (value === "products" ? Boolean(project.liveUrl) : !project.liveUrl);
   const visibleProjects = searchedProjects.filter((project) => matchesFilter(project, filter));

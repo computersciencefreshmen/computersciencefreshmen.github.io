@@ -17,8 +17,8 @@ import { getBlogPost } from "./data/blog";
 interface Route { page: Page; postSlug?: string }
 
 function readRoute(): Route {
-  const path = window.location.hash.replace(/^#\/?/, "");
-  if (path === "blog" || path === "blog/") return { page: "blog" };
+  const path = window.location.hash.replace(/^#\/?/, "").replace(/\/+$/, "");
+  if (path === "blog") return { page: "blog" };
   if (path.startsWith("blog/")) {
     const requestedSlug = path.slice(5);
     return { page: "blog", postSlug: getBlogPost(requestedSlug)?.slug ?? requestedSlug };

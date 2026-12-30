@@ -20,7 +20,7 @@ export function BlogCard({ post, locale }: { post: BlogPost; locale: Locale }) {
     <article className={`blog-card${post.cover ? "" : " blog-card--text"}`}>
       {post.cover && (
         <a className={`blog-card__image${post.coverFit === "contain" ? " blog-card__image--contain" : ""}`} href={`#/blog/${post.slug}`} aria-label={content.title} lang={articleLocale}>
-          <img src={post.cover} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" />
+          <img src={post.cover} alt="" width={post.coverWidth} height={post.coverHeight} loading="lazy" decoding="async" />
         </a>
       )}
       <div className="blog-card__copy">
@@ -58,7 +58,7 @@ function ArticleFigure({
 }) {
   const image = (
     <img src={photo.src} alt={copy.alt} width={photo.width} height={photo.height}
-      loading={cover ? undefined : "lazy"} fetchPriority={cover ? "high" : undefined} />
+      loading={cover ? undefined : "lazy"} decoding={cover ? undefined : "async"} fetchPriority={cover ? "high" : undefined} />
   );
   return (
     <figure className={cover ? "blog-article__cover" : undefined}>

@@ -35,7 +35,7 @@ export function Research({ locale }: ResearchProps) {
               </ul>
               {entry.technologies && (
                 <ul className="tag-list" aria-label={localize({ en: "Methods and technologies", zh: "研究方法与技术" }, locale)}>
-                  {entry.technologies.map((technology) => <li key={translate(locale, technology)}>{translate(locale, technology)}</li>)}
+                  {entry.technologies.map((technology) => <li key={technology}>{translate(locale, technology)}</li>)}
                 </ul>
               )}
             </div>

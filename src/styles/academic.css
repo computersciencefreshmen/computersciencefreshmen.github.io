@@ -3,7 +3,7 @@
   --paper: #fff;
   --surface: #f5f5f5;
   --ink: #0a0a0a;
-  --muted: #737373;
+  --muted: #666666;
   --line: #e5e5e5;
   --accent: #171717;
   --nav: rgba(255, 255, 255, .92);
@@ -197,14 +197,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .archive-block { border-top: 1px solid var(--line); padding-top: 35px; margin-top: 45px; }
 .archive-block__heading { display: flex; align-items: baseline; gap: 30px; margin-bottom: 26px; }
 .archive-block__heading p { min-width: 150px; font-family: var(--mono); font-size: 14px; }
-.archive-block__heading h3 { font-size: 25px; }
+.archive-block__heading h2 { font-size: 25px; }
 .education-grid, .archive-entry-grid, .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .education-card, .archive-entry, .skill-card { height: 100%; padding: 27px; border: 1px solid var(--line); border-radius: 8px; }
 .education-card__meta, .archive-entry__topline { display: flex; align-items: start; justify-content: space-between; gap: 15px; font-size: 14px; color: var(--muted); }
 .education-card__institution { font-size: 14px; color: var(--accent); margin: 25px 0 12px; }
-.education-card h4, .archive-entry h4, .skill-card h4 { font-size: 20px; margin-bottom: 17px; }
+.education-card h3, .archive-entry h3, .skill-card h3 { font-size: 20px; margin-bottom: 17px; }
 .education-card li { font-size: 14px; color: var(--muted); margin-top: 12px; }
-.archive-entry h4 { margin-top: 24px; }
+.archive-entry h3 { margin-top: 24px; }
 .archive-entry__organization { font-size: 14px; }
 .archive-entry__label { font-family: var(--mono); font-size: 14px; margin: 24px 0 13px; }
 .archive-entry__bullets { font-size: 14px; }

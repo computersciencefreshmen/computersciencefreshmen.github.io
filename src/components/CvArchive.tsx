@@ -84,7 +84,7 @@ function EntryCard({
         <p>{formatPeriod(entry.period, locale)}</p>
         <span>{localize(entry.location, locale)}</span>
       </div>
-      <h4>{localize(entry.title, locale)}</h4>
+      <h3>{localize(entry.title, locale)}</h3>
       <p className="archive-entry__organization">{localize(entry.organization, locale)}</p>
       <p className="archive-entry__label">{label}</p>
       <ul className="archive-entry__bullets">
@@ -95,7 +95,7 @@ function EntryCard({
       {entry.technologies && (
         <ul className="archive-entry__tags" aria-label={translate(locale, "Technologies")}>
           {entry.technologies.map((technology) => (
-            <li key={translate(locale, technology)}>{translate(locale, technology)}</li>
+            <li key={technology}>{translate(locale, technology)}</li>
           ))}
         </ul>
       )}
@@ -132,7 +132,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="education-title">
         <div className="archive-block__heading">
           <p>{content.educationIndex}</p>
-          <h3 id="education-title">{content.education}</h3>
+          <h2 id="education-title">{content.education}</h2>
         </div>
         <div className="education-grid">
           {education.map((item, index) => (
@@ -145,7 +145,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
                 <p className="education-card__institution">
                   {localize(item.institution, locale)}
                 </p>
-                <h4>{localize(item.degree, locale)}</h4>
+                <h3>{localize(item.degree, locale)}</h3>
                 <ul>
                   {item.details.map((detail) => (
                     <li key={detail.en}>{localize(detail, locale)}</li>
@@ -160,7 +160,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="additional-experience-title">
         <div className="archive-block__heading">
           <p>{content.experienceIndex}</p>
-          <h3 id="additional-experience-title">{content.experience}</h3>
+          <h2 id="additional-experience-title">{content.experience}</h2>
         </div>
         <Reveal>
           <EntryCard
@@ -174,7 +174,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="research-title">
         <div className="archive-block__heading">
           <p>{content.researchIndex}</p>
-          <h3 id="research-title">{content.research}</h3>
+          <h2 id="research-title">{content.research}</h2>
         </div>
         <div className="archive-entry-grid archive-entry-grid--three">
           {research.map((entry, index) => (
@@ -193,7 +193,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="engineering-projects-title">
         <div className="archive-block__heading">
           <p>{content.projectsIndex}</p>
-          <h3 id="engineering-projects-title">{content.projects}</h3>
+          <h2 id="engineering-projects-title">{content.projects}</h2>
         </div>
         <div className="archive-entry-grid">
           {cvProjects.map((entry, index) => (
@@ -211,17 +211,17 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="skills-title">
         <div className="archive-block__heading">
           <p>{content.skillsIndex}</p>
-          <h3 id="skills-title">{content.skills}</h3>
+          <h2 id="skills-title">{content.skills}</h2>
         </div>
         <div className="skills-grid">
           {skills.map((group, index) => (
             <Reveal key={group.label.en} delay={index * 70}>
               <article className="skill-card">
                 <p>{String(index + 1).padStart(2, "0")}</p>
-                <h4>{localize(group.label, locale)}</h4>
+                <h3>{localize(group.label, locale)}</h3>
                 <ul>
                   {group.values.map((skill) => (
-                    <li key={translate(locale, skill)}>{translate(locale, skill)}</li>
+                    <li key={skill}>{translate(locale, skill)}</li>
                   ))}
                 </ul>
               </article>
@@ -233,7 +233,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block" aria-labelledby="achievements-title">
         <div className="archive-block__heading">
           <p>{content.achievementsIndex}</p>
-          <h3 id="achievements-title">{content.achievements}</h3>
+          <h2 id="achievements-title">{content.achievements}</h2>
         </div>
         <ol className="achievement-list">
           {achievements.map((achievement, index) => (
@@ -248,7 +248,7 @@ export function CvArchive({ locale }: CvArchiveProps) {
       <section className="archive-block archive-block--publication" aria-labelledby="publication-title">
         <div className="archive-block__heading">
           <p>{content.publicationIndex}</p>
-          <h3 id="publication-title">{content.publication}</h3>
+          <h2 id="publication-title">{content.publication}</h2>
         </div>
         <blockquote>{localize(publication, locale)}</blockquote>
       </section>
